@@ -1,0 +1,243 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial;
+}
+
+/* NAVBAR */
+.navbar {
+    position: fixed;
+    width: 100%;
+    padding: 18px; /* slightly increased */
+    display: flex;
+    justify-content: center;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+}
+
+.navbar ul {
+    display: flex;
+    gap: 30px; /* more spacing */
+    list-style: none;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px; /* SAME as Alleppey */
+    letter-spacing: 1px; /* clean look */
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    background: url("./Wayanad.jpg") center/cover no-repeat;
+    position: relative;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+}
+
+.hero-text {
+    position: absolute;
+    bottom: 20%;
+    left: 10%;
+    color: white;
+}
+
+.hero-text h1 {
+    font-size: 60px; /* SAME */
+}
+
+.hero-text p {
+    font-size: 20px;
+}
+
+/* CONTENT */
+.content {
+    padding: 70px 20px; /* increased spacing */
+    max-width: 800px; /* EXACT SAME */
+    margin: auto;
+    text-align: center;
+    line-height: 1.8; /* IMPORTANT FIX */
+    font-size: 18px; /* FIX: bigger text */
+    color: #333;
+}
+
+/* highlight link */
+.highlight {
+    color: #e91e63;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.highlight:hover {
+    text-decoration: underline;
+    color: #ff4081;
+}
+
+.also-see {
+    margin-top: 25px;
+    font-size: 18px;
+}
+
+/* INFO CARDS */
+.info {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    padding: 50px;
+    flex-wrap: wrap;
+}
+
+.info-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    width: 250px;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+.info-card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.info-card p {
+    font-size: 16px;
+}
+
+.info-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 20px #22b5ef;
+}
+
+/* ATTRACTIONS */
+.attractions {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.attractions h2 {
+    margin-bottom: 30px;
+    font-size: 30px;
+}
+
+.attraction-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.attraction-card {
+    padding: 15px 25px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #36d1dc, #5b86e5);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.attraction-card:hover {
+    transform: translateY(-8px) scale(1.05);
+
+    box-shadow: 
+        0 10px 25px rgba(0,0,0,0.3),
+        0 0 15px rgba(54,209,220,0.8);
+}
+
+/* WEATHER */
+.weather {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.weather h2 {
+    margin-bottom: 30px;
+    font-size: 30px;
+}
+
+.weather-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.weather-card {
+    width: 200px;
+    padding: 20px;
+    border-radius: 15px;
+    color: white;
+
+    transition: 0.3s;
+}
+
+.summer {
+    background: linear-gradient(135deg, #ff9966, #ff5e62);
+}
+
+.winter {
+    background: linear-gradient(135deg, #56ccf2, #8ebcf8);
+}
+
+.monsoon {
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+}
+
+.weather-card:hover {
+    transform: translateY(-10px) scale(1.05);
+
+    box-shadow: 
+        0 10px 25px rgba(0,0,0,0.3),
+        0 0 15px rgba(255,255,255,0.5);
+}
+
+/* GALLERY */
+.gallery {
+    display: flex;
+    gap: 15px;
+    padding: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.gallery img {
+    width: 300px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.08);
+}
+
+.img-item {
+    text-align: center;
+}
+
+.img-item p {
+    margin-top: 8px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* FOOTER */
+footer {
+    padding: 20px;
+    text-align: center;
+    background: black;
+    color: white;
+}

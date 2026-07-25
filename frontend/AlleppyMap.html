@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Alleppey Tourism</title>
+
+<link rel="stylesheet" href="map.css">
+<link rel="stylesheet" href="chatbot.css">
+
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+    <div class="nav-left"></div>
+
+    <ul class="nav-menu">
+        <li><a href="./Home.html">HOME</a></li>
+        <li><a href="./mustvisit.html">MUST VISIT</a></li>
+        <li><a href="./Destinations.html">DESTINATIONS</a></li>
+        <li><a href="./Enquiry.html">ENQUIRY</a></li>
+        <li><a href="./Contact.html">CONTACT</a></li>
+    </ul>
+
+    <div class="user-section">
+        <span id="userName"></span>
+        <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" id="userIcon">
+    </div>
+
+</nav>
+<!-- HERO -->
+<section class="hero">
+    <div class="overlay"></div>
+    <h1>ALLEPPEY</h1>
+    <p>Backwater Paradise of Kerala</p>
+</section>
+
+<!-- INTRO -->
+<section class="section guide">
+    <h2>Alleppey – Kerala Travel Guide</h2>
+
+    <p>
+        Known as the "Venice of the East", Alleppey (Alappuzha) is famous for its serene backwaters and houseboat experiences.
+    </p>
+
+    <p>
+        Located along the Vembanad Lake, it offers a perfect mix of nature, relaxation, and traditional Kerala life.
+    </p>
+</section>
+
+<!-- HOW TO REACH -->
+<section class="section alt-bg guide">
+    <h2>How to Reach Alleppey</h2>
+
+    <div class="guide-block">
+        <h3>🚗 By Road</h3>
+        <p>Well connected via KSRTC buses from major cities like Kochi, Bangalore, and Chennai.</p>
+    </div>
+
+    <div class="guide-block">
+        <h3>🚆 By Train</h3>
+        <p>Alleppey has its own railway station connected to major cities.</p>
+    </div>
+
+    <div class="guide-block">
+        <h3>✈ By Air</h3>
+        <p>Cochin International Airport is the nearest airport (approx 100 km).</p>
+    </div>
+</section>
+
+<!-- BEST TIME -->
+<section class="section guide">
+    <h2>Best Time to Visit</h2>
+
+    <div class="guide-block">
+        <h3>Winter (Dec – Feb)</h3>
+        <p>Pleasant weather, perfect for houseboat cruises.</p>
+    </div>
+
+    <div class="guide-block">
+        <h3>Summer (Mar – May)</h3>
+        <p>Less crowded, ideal for budget travel.</p>
+    </div>
+
+    <div class="guide-block">
+        <h3>Monsoon (Jun – Sep)</h3>
+        <p>Green landscapes and peaceful atmosphere.</p>
+    </div>
+</section>
+
+<!-- PLACES -->
+<section class="section alt-bg">
+    <h2>Places to Visit</h2>
+
+    <div class="card-container">
+
+        <div class="card">
+            <img src="./Alleppey.jpg">
+            <h3>Alleppey Beach</h3>
+        </div>
+
+        <div class="card">
+            <img src="./krishnapuram.jpg">
+            <h3>Krishnapuram Palace</h3>
+        </div>
+
+        <div class="card">
+            <img src="./marari.jpg">
+            <h3>Marari Beach</h3>
+        </div>
+
+        <div class="card">
+            <img src="./vembanad.jpg">
+            <h3>Vembanad Lake</h3>
+        </div>
+
+        <div class="card">
+            <img src="./kuttanad.jpg">
+            <h3>Kuttanad</h3>
+        </div>
+
+    </div>
+</section>
+
+<!-- THINGS TO DO -->
+<section class="section guide">
+    <h2>Things to Do</h2>
+
+    <div class="activities">
+        <div>Houseboat Cruise</div>
+        <div>Beach Visit</div>
+        <div>Ayurveda Therapy</div>
+        <div>Village Tour</div>
+        <div>Boat Race</div>
+    </div>
+</section>
+
+<!-- HOTELS -->
+<section class="section alt-bg guide">
+    <h2>Hotels in Alleppey</h2>
+
+    <p>
+        Alleppey offers luxury resorts, houseboats, and budget hotels suitable for all travelers.
+    </p>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <h2>Plan Your Trip to Alleppey</h2>
+    <p>Experience Kerala’s magical backwaters</p>
+    <button onclick="location.href='./Enquiry.html'">ENQUIRY NOW</button>
+</section>
+<!-- Chatbot Container -->
+<div id="chatbot-container">
+    
+    <!-- Chat Icon Button -->
+    <div id="chatbot-toggle">
+        <img src="./Ai chatbox.jpg">
+    </div>
+
+    <!-- Chat Window -->
+    <div id="chatbot-box" class="hidden">
+
+       <div class="chat-header">
+    <span>AI Assistant</span>
+
+    <div class="chat-controls">
+        <button id="fullscreen-btn">⛶</button>
+        <button id="close-chat">✖</button>
+    </div>
+</div>
+
+        <!-- Messages -->
+        <div id="chat-messages"></div>
+
+        <!-- Suggestions -->
+        <div id="suggestions"></div>
+
+        <!-- Input -->
+        <div class="chat-input">
+            <input type="text" id="user-input" placeholder="Ask something..." />
+            <button onclick="sendMessage()">➤</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Kerala Tourism</p>
+</footer>
+
+<!-- JS -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="chatbot.js" defer></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    // =====================
+    // AOS INIT
+    // =====================
+    AOS.init();
+
+    // =====================
+    // SLIDER AUTO CHANGE
+    // =====================
+    const slides = document.querySelectorAll(".slide");
+    let index = 0;
+
+    if (slides.length > 0) {
+        setInterval(() => {
+            slides[index].classList.remove("active");
+            index = (index + 1) % slides.length;
+            slides[index].classList.add("active");
+        }, 4000);
+    }
+
+    // =====================
+    // USER LOGIN HANDLING
+    // =====================
+    const user = JSON.parse(localStorage.getItem("user"));
+    const userNameSpan = document.getElementById("userName");
+    const userIcon = document.getElementById("userIcon");
+
+    if (userNameSpan && userIcon) {
+
+        if (user) {
+            userNameSpan.textContent = user.userName;
+
+            userIcon.onclick = () => {
+                if (confirm("Logout?")) {
+                    localStorage.clear();
+                    window.location.href = "login.html";
+                }
+            };
+
+        } else {
+            userNameSpan.textContent = "";
+
+            userIcon.onclick = () => {
+                window.location.href = "login.html";
+            };
+        }
+    }
+
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+
+    background: url('./Adyanpara-Waterfalls-Malappuram.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+/* Container */
+.container {
+    width: 90%;
+    margin: 30px auto;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+}
+
+.header h2 {
+    margin: 0;
+}
+
+/* Logout button */
+.header button {
+    background: #ff4b5c;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.header button:hover {
+    background: #ff1e3c;
+}
+
+/* Welcome text */
+h3 {
+    margin-top: 20px;
+    color: white;
+}
+
+/* Card style table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0px 8px 20px rgba(0,0,0,0.2);
+}
+
+/* Table headers */
+th {
+    background: rgba(0, 0, 0, 0.6);   /* glass dark */
+    color: #ffffff;
+    padding: 14px;
+    text-align: left;
+    backdrop-filter: blur(8px);
+    letter-spacing: 0.5px;
+}
+
+/* Table rows */
+td {
+    padding: 12px;
+}
+
+/* Alternate row color */
+tr:nth-child(even) {
+    background: #f2f9ff;
+}
+
+/* Hover effect */
+tr:hover {
+    background: #d9f0ff;
+    transition: 0.3s;
+}

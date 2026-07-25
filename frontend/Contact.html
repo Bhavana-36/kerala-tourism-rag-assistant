@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Contact Us</title>
+    <link rel="stylesheet" href="contact.css">
+    <link rel="stylesheet" href="chatbot.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <ul>
+            <li><a href="./MainPage.html">HOME</a></li>
+            <li><a href="./MustVisitPlaces.html">MUST VISIT PLACES</a></li>
+            <li><a href="./Destinations.html">DESTINATIONS</a></li>
+            <li><a href="./Enquiry.html">ENQUIRY</a></li>
+            <li><a href="./Contact.html">CONTACT</a></li>
+        </ul>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+
+        <h1>CONTACT US</h1>
+        <h2>DELHI - COCHIN</h2>
+
+        <div class="contact-box">
+
+            <div class="card">
+                <h3>Inbound Tour</h3>
+                <p>(Foreign nationals including NRI)</p>
+                <p>+91-9350098600</p>
+                <p>+91-8606140009</p>
+            </div>
+
+            <div class="card">
+                <h3>Domestic Tour</h3>
+                <p>(Indian nationals)</p>
+                <p>+91-9350098600</p>
+                <p>+91-8606140009</p>
+            </div>
+
+            <div class="card">
+                <h3>24 x 7 Support</h3>
+                <p>+91-9350098600</p>
+            </div>
+
+            <div class="card">
+                <h3>Email</h3>
+                <p>info@ekeralatourism.net</p>
+            </div>
+
+            <div class="card full">
+                <h3>Operational Hours</h3>
+                <p>Mon - Fri: 9:30 AM – 6:30 PM</p>
+                <p>Saturday: 9:30 AM – 2:00 PM</p>
+            </div>
+
+        </div>
+
+    </div>
+<!-- Chatbot Container -->
+<div id="chatbot-container">
+    
+    <!-- Chat Icon Button -->
+    <div id="chatbot-toggle">
+        <img src="./Ai chatbox.jpg">
+    </div>
+
+    <!-- Chat Window -->
+    <div id="chatbot-box" class="hidden">
+
+       <div class="chat-header">
+    <span>AI Assistant</span>
+
+    <div class="chat-controls">
+        <button id="fullscreen-btn">⛶</button>
+        <button id="close-chat">✖</button>
+    </div>
+</div>
+
+        <!-- Messages -->
+        <div id="chat-messages"></div>
+
+        <!-- Suggestions -->
+        <div id="suggestions"></div>
+
+        <!-- Input -->
+        <div class="chat-input">
+            <input type="text" id="user-input" placeholder="Ask something..." />
+            <button onclick="sendMessage()">➤</button>
+        </div>
+
+    </div>
+</div>
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Kerala Tourism</p>
+</footer>
+
+<script src="chatbot.js" defer></script>
+</body>
+</html>

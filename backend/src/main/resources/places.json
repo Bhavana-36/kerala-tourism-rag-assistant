@@ -1,0 +1,17 @@
+{
+  "munnar": {
+    "description": "Hill station with tea plantations",
+    "best_time": "September to March",
+    "things_to_do": "Trekking, tea gardens"
+  },
+  "alleppey": {
+    "description": "Famous for backwaters",
+    "best_time": "October to February",
+    "things_to_do": "Houseboat ride"
+  },
+  "kochi": {
+    "description": "Coastal city with heritage",
+    "best_time": "October to February",
+    "things_to_do": "Fort Kochi, beach"
+  }
+}

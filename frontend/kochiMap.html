@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kochi Tourism</title>
+
+<link rel="stylesheet" href="map.css">
+<link rel="stylesheet" href="chatbot.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+    <div class="nav-left"></div>
+
+    <ul class="nav-menu">
+        <li><a href="./Home.html">HOME</a></li>
+        <li><a href="./mustvisit.html">MUST VISIT</a></li>
+        <li><a href="./Destinations.html">DESTINATIONS</a></li>
+        <li><a href="./Enquiry.html">ENQUIRY</a></li>
+        <li><a href="./Contact.html">CONTACT</a></li>
+    </ul>
+
+    <div class="user-section">
+        <span id="userName"></span>
+        <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" id="userIcon">
+    </div>
+
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="overlay"></div>
+    <h1>KOCHI</h1>
+    <p>Queen of the Arabian Sea</p>
+</section>
+
+<!-- INTRO -->
+<section class="section guide">
+    <h2>Kochi – Kerala Travel Guide</h2>
+
+    <p>
+        Kochi, also known as Cochin, is a vibrant port city in Kerala blending
+        historical charm with modern lifestyle. Known as the “Queen of the Arabian Sea”,
+        it has been an important trading hub for centuries.
+    </p>
+
+    <p>
+        Influenced by Portuguese, Dutch, and British cultures, Kochi offers
+        a unique mix of heritage, architecture, and coastal beauty.
+    </p>
+</section>
+
+<!-- HOW TO REACH -->
+<section class="section alt-bg guide">
+    <h2>How to Reach Kochi</h2>
+
+    <div class="guide-block">
+        <h3>🚗 By Road</h3>
+        <p>Well connected via KSRTC buses and highways from major cities.</p>
+    </div>
+
+    <div class="guide-block">
+        <h3>🚆 By Train</h3>
+        <p>Nearest stations: Ernakulam Town & Ernakulam Junction.</p>
+    </div>
+
+    <div class="guide-block">
+        <h3>✈ By Air</h3>
+        <p>Cochin International Airport connects domestic and international cities.</p>
+    </div>
+</section>
+
+<!-- BEST TIME -->
+<section class="section guide">
+    <h2>Best Time to Visit</h2>
+
+    <div class="guide-block">
+        <h3>Winter (Oct – Feb)</h3>
+        <p>Pleasant weather, ideal for tourism and activities.</p>
+    </div>
+
+    <div class="guide-block">
+        <h3>Summer (Mar – May)</h3>
+        <p>Warm climate but less crowded.</p>
+    </div>
+
+    <div class="guide-block">
+        <h3>Monsoon (Jul – Sep)</h3>
+        <p>Lush green beauty with refreshing rains.</p>
+    </div>
+</section>
+
+<!-- PLACES -->
+<section class="section alt-bg">
+    <h2>Places to Visit</h2>
+
+    <div class="card-container">
+
+        <div class="card"><img src="./kochi.jpg"><h3>Fort Kochi</h3></div>
+        <div class="card"><img src="./kochi.jpg"><h3>Vasco House</h3></div>
+        <div class="card"><img src="./kochi.jpg"><h3>Santa Cruz Basilica</h3></div>
+        <div class="card"><img src="./kochi.jpg"><h3>Dutch Palace</h3></div>
+        <div class="card"><img src="./kochi.jpg"><h3>Bolghatty Palace</h3></div>
+        <div class="card"><img src="./kochi.jpg"><h3>Hill Palace</h3></div>
+        <div class="card"><img src="./kochi.jpg"><h3>Mangalavanam Sanctuary</h3></div>
+
+    </div>
+</section>
+
+<!-- THINGS TO DO -->
+<section class="section guide">
+    <h2>Things to Do</h2>
+
+    <ul class="guide-list">
+        <li>Sightseeing and heritage walks</li>
+        <li>Cultural tours and Kathakali shows</li>
+        <li>Backwater homestay experience</li>
+        <li>Visit Chinese fishing nets</li>
+    </ul>
+</section>
+
+<!-- HOTELS -->
+<section class="section alt-bg guide">
+    <h2>Hotels in Kochi</h2>
+
+    <p>
+        Kochi offers a wide range of accommodation from budget hotels to luxury stays.
+        Visitors can enjoy both modern comforts and heritage experiences.
+    </p>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <h2>Plan Your Trip to Kochi</h2>
+    <p>Experience history, culture, and coastal beauty</p>
+    <button onclick="location.href='./Enquiry.html'">ENQUIRY NOW</button>
+</section>
+<!-- Chatbot Container -->
+<div id="chatbot-container">
+    
+    <!-- Chat Icon Button -->
+    <div id="chatbot-toggle">
+        <img src="./Ai chatbox.jpg">
+    </div>
+
+    <!-- Chat Window -->
+    <div id="chatbot-box" class="hidden">
+
+       <div class="chat-header">
+    <span>AI Assistant</span>
+
+    <div class="chat-controls">
+        <button id="fullscreen-btn">⛶</button>
+        <button id="close-chat">✖</button>
+    </div>
+</div>
+
+        <!-- Messages -->
+        <div id="chat-messages"></div>
+
+        <!-- Suggestions -->
+        <div id="suggestions"></div>
+
+        <!-- Input -->
+        <div class="chat-input">
+            <input type="text" id="user-input" placeholder="Ask something..." />
+            <button onclick="sendMessage()">➤</button>
+        </div>
+
+    </div>
+</div>
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Kerala Tourism</p>
+</footer>
+<!-- JS -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="chatbot.js" defer></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    // =====================
+    // AOS INIT
+    // =====================
+    AOS.init();
+
+    // =====================
+    // SLIDER AUTO CHANGE
+    // =====================
+    const slides = document.querySelectorAll(".slide");
+    let index = 0;
+
+    if (slides.length > 0) {
+        setInterval(() => {
+            slides[index].classList.remove("active");
+            index = (index + 1) % slides.length;
+            slides[index].classList.add("active");
+        }, 4000);
+    }
+
+    // =====================
+    // USER LOGIN HANDLING
+    // =====================
+    const user = JSON.parse(localStorage.getItem("user"));
+    const userNameSpan = document.getElementById("userName");
+    const userIcon = document.getElementById("userIcon");
+
+    if (userNameSpan && userIcon) {
+
+        if (user) {
+            userNameSpan.textContent = user.userName;
+
+            userIcon.onclick = () => {
+                if (confirm("Logout?")) {
+                    localStorage.clear();
+                    window.location.href = "login.html";
+                }
+            };
+
+        } else {
+            userNameSpan.textContent = "";
+
+            userIcon.onclick = () => {
+                window.location.href = "login.html";
+            };
+        }
+    }
+
+});
+</script>
+</body>
+</html>

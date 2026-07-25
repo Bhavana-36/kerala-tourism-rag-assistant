@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Tourism Admin</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<div class="login-container">
+    <div class="login-box">
+        <h2>Kerala Tourism </h2>
+
+        <form id="loginForm">
+            <div class="input-group">
+                <input type="email" id="email" required>
+                <label>Email</label>
+            </div>
+
+            <div class="input-group">
+                <input type="password" id="password" required>
+                <label>Password</label>
+            </div>
+
+            <div class="options">
+                <label>
+                    <input type="checkbox" id="showPassword"> Show Password
+                </label>
+            </div>
+
+            <button type="submit">Login</button>
+
+            <p class="signup-link">
+                Do not have account? <a href="signup.html">Signup</a>
+            </p>
+            <p id="errorMsg"></p>
+        </form>
+    </div>
+</div>
+
+<script src="login.js"></script>
+</body>
+</html>

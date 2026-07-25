@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kerala Backwater Resorts</title>
+
+<link rel="stylesheet" href="backwaterresorts.css">
+<link rel="stylesheet" href="chatbot.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<!-- AOS Animation -->
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+   <ul>
+<li><a href="./home.html">HOME</a></li>
+<li><a href="./mustvisit.html">MUST VISIT</a></li>
+<li><a href="./Destinations.html">DESTINATIONS</a></li>
+<li><a href="./Enquiry.html">ENQUIRY</a></li>
+<li><a href="./Contact.html">CONTACT</a></li>
+</ul>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <h1 data-aos="fade-up">5 Best Backwater Resorts in Kerala</h1>
+</div>
+
+<!-- CONTENT -->
+<div class="container">
+
+    <div class="card" data-aos="fade-up">
+        <img src="./1.Kumarakom-Lake-Resort.jpg">
+        <div class="card-content">
+            <h2>Kumarakom Lake Resort</h2>
+            <p>A luxury retreat surrounded by lush greenery and backwaters. Enjoy houseboat stays, fine dining, and traditional Kerala architecture with modern comfort.</p>
+        </div>
+    </div>
+
+    <div class="card" data-aos="fade-up">
+        <img src="./2.The-Zuri-Kumarakom-1024x683.jpg">
+        <div class="card-content">
+            <h2>The Zuri Kumarakom</h2>
+            <p>Located near Vembanad Lake, this resort offers world-class amenities, spa, and serene nature views perfect for relaxation.</p>
+        </div>
+    </div>
+
+    <div class="card" data-aos="fade-up">
+        <img src="./3.Vasundhara-Sarovar-Premiere-1024x643.jpg">
+        <div class="card-content">
+            <h2>Vasundhara Sarovar Premiere</h2>
+            <p>Experience floating cottages, spa therapies, and adventure activities in Kerala’s scenic backwaters.</p>
+        </div>
+    </div>
+
+    <div class="card" data-aos="fade-up">
+        <img src="./4.Lemon-Tree-Vembanad-Lake-Resort-1024x687.jpg">
+        <div class="card-content">
+            <h2>Lemon Tree Vembanad</h2>
+            <p>Enjoy houseboat cruises, infinity pool views, and modern amenities with stunning lake scenery.</p>
+        </div>
+    </div>
+
+    <div class="card" data-aos="fade-up">
+        <img src="./5.Le-Meridien-Kochi.jpg">
+        <div class="card-content">
+            <h2>Le Meridien Kochi</h2>
+            <p>A perfect blend of luxury and tradition offering lake views and premium experiences.</p>
+        </div>
+    </div>
+</div>
+<!-- Chatbot Container -->
+<div id="chatbot-container">
+    
+    <!-- Chat Icon Button -->
+    <div id="chatbot-toggle">
+        <img src="./Ai chatbox.jpg">
+    </div>
+
+    <!-- Chat Window -->
+    <div id="chatbot-box" class="hidden">
+
+        <!-- Header -->
+        <div class="chat-header">
+            <span>AI Assistant</span>
+            <button id="close-chat">✖</button>
+        </div>
+
+        <!-- Messages -->
+        <div id="chat-messages"></div>
+
+        <!-- Suggestions -->
+        <div id="suggestions"></div>
+
+        <!-- Input -->
+        <div class="chat-input">
+            <input type="text" id="user-input" placeholder="Ask something..." />
+            <button onclick="sendMessage()">➤</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+<p>© 2026 Kerala Tourism</p>
+</footer>
+
+<!-- AOS Script -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="chatbot.js" defer></script>
+<script>
+AOS.init({
+    duration:1000,
+    once:true
+});
+</script>
+
+</body>
+</html>

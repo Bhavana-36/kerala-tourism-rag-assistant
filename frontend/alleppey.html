@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alleppey - Kerala Tourism</title>
+
+    <link rel="stylesheet" href="mustVisitPlaces.css">
+    <link rel="stylesheet" href="chatbot.css">
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+    <div class="nav-left"></div>
+
+    <ul class="nav-menu">
+        <li><a href="./MainPage.html">HOME</a></li>
+        <li><a href="./mustvisit.html">MUST VISIT</a></li>
+        <li><a href="./Destinations.html">DESTINATIONS</a></li>
+        <li><a href="./Enquiry.html">ENQUIRY</a></li>
+        <li><a href="./Contact.html">CONTACT</a></li>
+    </ul>
+
+    <div class="user-section">
+        <span id="userName"></span>
+        <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" id="userIcon">
+    </div>
+
+</nav>
+
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="overlay"></div>
+    <div class="hero-text" data-aos="fade-up">
+        <h1>Alleppey</h1>
+        <p>The Venice of the East</p>
+    </div>
+</section>
+
+<!-- CONTENT -->
+<section class="content" data-aos="fade-up">
+
+    <p>
+        Imagine waking up to the gentle sound of water, surrounded by lush greenery and peaceful canals — 
+        welcome to <b>Alleppey (Alappuzha)</b>, one of the most breathtaking destinations in Kerala.
+    </p>
+
+    <p>
+        Known as the <b>“Backwater Capital of India”</b> and often called the 
+        <b>“Venice of the East”</b>, Alleppey is a paradise where nature and tranquility come together. 
+        Glide through the serene backwaters on a traditional houseboat, witness village life up close, 
+        and experience the unmatched beauty of Kerala.
+    </p>
+
+    <p>
+        Located on the banks of the stunning Vembanad Lake, Alleppey is one of the 
+        <a href="./backwater.html" class="highlight">
+            most popular backwater destinations in Kerala
+        </a>. 
+        Whether it’s a romantic getaway, a peaceful retreat, or a nature-filled adventure, 
+        this place offers something unforgettable for every traveler.
+    </p>
+
+    <p>
+        From golden beaches and coconut groves to Ayurvedic wellness and cultural experiences, 
+        Alleppey invites you to slow down and truly enjoy life.
+    </p>
+
+    <p class="also-see">
+         Also explore:
+        <a href="./backwaterresorts.html" class="highlight">
+            Top 5 Backwater Resorts in Kerala
+        </a>
+    </p>
+
+</section>
+
+<!-- INFO CARDS -->
+<section class="info" data-aos="zoom-in">
+
+    <div class="info-card">
+        <h3>Best Time</h3>
+        <p>Year-round destination</p>
+    </div>
+
+    <div class="info-card">
+        <h3>Top Attractions</h3>
+        <p>Vembanad Lake, Alleppey Beach, Marari Beach</p>
+    </div>
+
+    <div class="info-card">
+        <h3>Nearest Station</h3>
+        <p>Alleppey</p>
+    </div>
+
+</section>
+
+<section class="attractions" data-aos="fade-up">
+
+    <h2>Top Attractions</h2>
+
+    <div class="attraction-container">
+
+        <div class="attraction-card">Vembanad Lake</div>
+        <div class="attraction-card">Alleppey Beach</div>
+        <div class="attraction-card">Marari Beach</div>
+        <div class="attraction-card">Krishnapuram Palace</div>
+        <div class="attraction-card">Pathiramanal</div>
+        <div class="attraction-card">Kuttanad Backwaters</div>
+        <div class="attraction-card">Arthunkal Church</div>
+        <div class="attraction-card">Ambalapuzha Temple</div>
+        <div class="attraction-card">Mannarasala Temple</div>
+        <div class="attraction-card">Karumadikuttan Statue</div>
+        <div class="attraction-card">St. Mary Forane Church</div>
+
+    </div>
+
+</section>
+
+<section class="weather" data-aos="fade-up">
+
+    <h2>Best Time to Visit</h2>
+
+    <div class="weather-container">
+
+        <div class="weather-card summer">
+            <h3>☀️ Summer</h3>
+            <p>April – June</p>
+        </div>
+
+        <div class="weather-card winter">
+            <h3>❄️ Winter</h3>
+            <p>October – Mid March</p>
+        </div>
+
+        <div class="weather-card monsoon">
+            <h3>🌧️ Monsoon</h3>
+            <p>July – September</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- IMAGE SECTION -->
+<section class="gallery" data-aos="fade-up">
+
+    <div class="img-item">
+        <img src="./Alleppey.jpg">
+        <p>Alleppey Backwaters</p>
+    </div>
+
+    <div class="img-item">
+        <img src="./h1.jpg">
+        <p>Houseboat Experience</p>
+    </div>
+
+    <div class="img-item">
+        <img src="./h2.jpg">
+        <p>Scenic Kerala Nature</p>
+    </div>
+</section>
+<!-- Chatbot Container -->
+<div id="chatbot-container">
+    
+    <!-- Chat Icon Button -->
+    <div id="chatbot-toggle">
+        <img src="./Ai chatbox.jpg">
+    </div>
+
+    <!-- Chat Window -->
+    <div id="chatbot-box" class="hidden">
+
+       <div class="chat-header">
+    <span>AI Assistant</span>
+
+    <div class="chat-controls">
+        <button id="fullscreen-btn">⛶</button>
+        <button id="close-chat">✖</button>
+    </div>
+</div>
+
+        <!-- Messages -->
+        <div id="chat-messages"></div>
+
+        <!-- Suggestions -->
+        <div id="suggestions"></div>
+
+        <!-- Input -->
+        <div class="chat-input">
+            <input type="text" id="user-input" placeholder="Ask something..." />
+            <button onclick="sendMessage()">➤</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Kerala Tourism</p>
+</footer>
+
+<!-- JS -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="chatbot.js" defer></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    // =====================
+    // AOS INIT
+    // =====================
+    AOS.init();
+
+    // =====================
+    // SLIDER AUTO CHANGE
+    // =====================
+    const slides = document.querySelectorAll(".slide");
+    let index = 0;
+
+    if (slides.length > 0) {
+        setInterval(() => {
+            slides[index].classList.remove("active");
+            index = (index + 1) % slides.length;
+            slides[index].classList.add("active");
+        }, 4000);
+    }
+
+    // =====================
+    // USER LOGIN HANDLING
+    // =====================
+    const user = JSON.parse(localStorage.getItem("user"));
+    const userNameSpan = document.getElementById("userName");
+    const userIcon = document.getElementById("userIcon");
+
+    if (userNameSpan && userIcon) {
+
+        if (user) {
+            userNameSpan.textContent = user.userName;
+
+            userIcon.onclick = () => {
+                if (confirm("Logout?")) {
+                    localStorage.clear();
+                    window.location.href = "login.html";
+                }
+            };
+
+        } else {
+            userNameSpan.textContent = "";
+
+            userIcon.onclick = () => {
+                window.location.href = "login.html";
+            };
+        }
+    }
+
+});
+</script>
+AOS.init();
+</script>
+
+</body>
+</html>

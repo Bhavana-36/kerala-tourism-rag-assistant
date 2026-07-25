@@ -1,0 +1,171 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial;
+}
+
+/* BACKGROUND */
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)),
+                url("./Alleppey.jpg") center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* NAVBAR */
+.navbar {
+    position: fixed;
+    width: 100%;
+    padding: 15px 30px;
+
+    display: flex;
+    align-items: center;
+
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+}
+
+/* LEFT (empty for balance) */
+.nav-left {
+    flex: 1;
+}
+
+/* CENTER MENU */
+.nav-menu {
+    flex: 2;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    list-style: none;
+}
+
+/* NAV LINKS */
+.nav-menu a {
+    color: white;
+    text-decoration: none;
+    position: relative;
+}
+
+/* HOVER UNDERLINE */
+.nav-menu a::after {
+    content: "";
+    width: 0;
+    height: 2px;
+    background: cyan;
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    transition: 0.3s;
+}
+
+.nav-menu a:hover::after {
+    width: 100%;
+}
+
+/* RIGHT USER SECTION */
+.user-section {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+}
+
+/* USER NAME */
+#userName {
+    color: white;
+    font-size: 14px;
+}
+
+/* USER ICON */
+#userIcon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    cursor: pointer;
+
+    background: white;
+    padding: 3px;
+
+    transition: 0.3s;
+}
+
+/* HOVER EFFECT */
+#userIcon:hover {
+    transform: scale(1.1);
+}
+/* CONTENT PANEL */
+.content {
+    text-align: center;
+    color: white;
+
+    padding: 40px;
+    border-radius: 20px;
+
+    /* GLASS EFFECT */
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+
+    animation: float 3s ease-in-out infinite;
+}
+
+/* FLOAT ANIMATION */
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.content h1 {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.content p {
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+/* BUTTON GRID */
+.places {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* BUTTON STYLE */
+.btn {
+    padding: 12px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    color: white;
+    background: linear-gradient(135deg, #36d1dc, #5b86e5);
+
+    transition: 0.3s;
+}
+
+/* HOVER EFFECT */
+.btn:hover {
+    transform: translateY(-5px) scale(1.05);
+
+    box-shadow: 
+        0 10px 20px rgba(0,0,0,0.3),
+        0 0 15px cyan;
+}
+
+/* RESPONSIVE */
+@media(max-width: 768px) {
+    .content {
+        width: 90%;
+    }
+
+    .content h1 {
+        font-size: 28px;
+    }
+}

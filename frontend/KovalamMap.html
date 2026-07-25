@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kovalam Tourism</title>
+
+<link rel="stylesheet" href="map.css">
+<link rel="stylesheet" href="chatbot.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+    <div class="nav-left"></div>
+
+    <ul class="nav-menu">
+        <li><a href="./Home.html">HOME</a></li>
+        <li><a href="./mustvisit.html">MUST VISIT</a></li>
+        <li><a href="./Destinations.html">DESTINATIONS</a></li>
+        <li><a href="./Enquiry.html">ENQUIRY</a></li>
+        <li><a href="./Contact.html">CONTACT</a></li>
+    </ul>
+
+    <div class="user-section">
+        <span id="userName"></span>
+        <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" id="userIcon">
+    </div>
+
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="overlay"></div>
+    <h1>KOVALAM</h1>
+    <p>Kerala’s Famous Beach Paradise</p>
+</section>
+
+<!-- INTRO -->
+<section class="section guide">
+    <h2>Kovalam – Kerala Travel Guide</h2>
+
+    <p>
+        Kovalam is one of the most stunning beach destinations in Kerala, located near
+        Thiruvananthapuram. Known for its golden beaches, coconut groves, and peaceful
+        atmosphere, it has evolved from a fishing village into a global tourist hotspot.
+    </p>
+
+    <p>
+        With famous beaches like Lighthouse Beach, Hawah Beach, and Samudra Beach,
+        Kovalam offers relaxation, adventure, and cultural experiences all in one place.
+    </p>
+</section>
+
+<!-- HOW TO REACH -->
+<section class="section alt-bg guide">
+    <h2>How to Reach Kovalam</h2>
+
+    <div class="guide-block">
+        <h3>🚗 By Road</h3>
+        <p>
+            Well connected by road to cities like Thiruvananthapuram, Bangalore, Chennai, and Madurai.
+        </p>
+    </div>
+
+    <div class="guide-block">
+        <h3>🚆 By Train</h3>
+        <p>
+            Nearest railway station: Trivandrum Central (15 km).
+        </p>
+    </div>
+
+    <div class="guide-block">
+        <h3>✈ By Air</h3>
+        <p>
+            Trivandrum International Airport is just 20 km away.
+        </p>
+    </div>
+</section>
+
+<!-- BEST TIME -->
+<section class="section guide">
+    <h2>Best Time to Visit</h2>
+
+    <div class="guide-block">
+        <h3>Winter (Nov – Feb)</h3>
+        <p>Best season with pleasant weather and calm beaches.</p>
+    </div>
+
+    <div class="guide-block">
+        <h3>Summer (Mar – May)</h3>
+        <p>Warm but manageable due to sea breeze.</p>
+    </div>
+
+    <div class="guide-block">
+        <h3>Monsoon (Jun – Aug)</h3>
+        <p>Green surroundings and peaceful environment.</p>
+    </div>
+</section>
+
+<!-- PLACES -->
+<section class="section alt-bg">
+    <h2>Places to Visit</h2>
+
+    <div class="card-container">
+
+        <div class="card">
+            <img src="./Lighthouse Beach.webp">
+            <h3>Lighthouse Beach</h3>
+        </div>
+
+        <div class="card">
+            <img src="./Hawah Beach.jpg">
+            <h3>Hawah Beach</h3>
+        </div>
+
+        <div class="card">
+            <img src="./Samudra Beach.jpg">
+            <h3>Samudra Beach</h3>
+        </div>
+
+        <div class="card">
+            <img src="./Vellayani Lake.jpg">
+            <h3>Vellayani Lake</h3>
+        </div>
+
+        <div class="card">
+            <img src="./Halcyon Castle.webp">
+            <h3>Halcyon Castle</h3>
+        </div>
+
+    </div>
+</section>
+
+<!-- THINGS TO DO -->
+<section class="section guide">
+    <h2>Things to Do</h2>
+
+    <ul class="guide-list">
+        <li>Beach activities like volleyball and sunbathing</li>
+        <li>Surfing in Arabian Sea waves</li>
+        <li>Motor boat riding experience</li>
+        <li>Ayurvedic massage and relaxation</li>
+    </ul>
+</section>
+
+<!-- HOTELS -->
+<section class="section alt-bg guide">
+    <h2>Hotels in Kovalam</h2>
+
+    <p>
+        Kovalam offers a wide range of accommodations from budget hotels to luxury resorts.
+        Visitors can also stay in beachside huts and enjoy scenic ocean views.
+    </p>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <h2>Plan Your Trip to Kovalam</h2>
+    <p>Experience Kerala’s beach paradise</p>
+    <button onclick="location.href='./Enquiry.html'">ENQUIRY NOW</button>
+</section>
+<<!-- Chatbot Container -->
+<div id="chatbot-container">
+    
+    <!-- Chat Icon Button -->
+    <div id="chatbot-toggle">
+        <img src="./Ai chatbox.jpg">
+    </div>
+
+    <!-- Chat Window -->
+    <div id="chatbot-box" class="hidden">
+
+       <div class="chat-header">
+    <span>AI Assistant</span>
+
+    <div class="chat-controls">
+        <button id="fullscreen-btn">⛶</button>
+        <button id="close-chat">✖</button>
+    </div>
+</div>
+
+        <!-- Messages -->
+        <div id="chat-messages"></div>
+
+        <!-- Suggestions -->
+        <div id="suggestions"></div>
+
+        <!-- Input -->
+        <div class="chat-input">
+            <input type="text" id="user-input" placeholder="Ask something..." />
+            <button onclick="sendMessage()">➤</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Kerala Tourism</p>
+</footer>
+
+<!-- JS -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="chatbot.js" defer></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    // =====================
+    // AOS INIT
+    // =====================
+    AOS.init();
+
+    // =====================
+    // SLIDER AUTO CHANGE
+    // =====================
+    const slides = document.querySelectorAll(".slide");
+    let index = 0;
+
+    if (slides.length > 0) {
+        setInterval(() => {
+            slides[index].classList.remove("active");
+            index = (index + 1) % slides.length;
+            slides[index].classList.add("active");
+        }, 4000);
+    }
+
+    // =====================
+    // USER LOGIN HANDLING
+    // =====================
+    const user = JSON.parse(localStorage.getItem("user"));
+    const userNameSpan = document.getElementById("userName");
+    const userIcon = document.getElementById("userIcon");
+
+    if (userNameSpan && userIcon) {
+
+        if (user) {
+            userNameSpan.textContent = user.userName;
+
+            userIcon.onclick = () => {
+                if (confirm("Logout?")) {
+                    localStorage.clear();
+                    window.location.href = "login.html";
+                }
+            };
+
+        } else {
+            userNameSpan.textContent = "";
+
+            userIcon.onclick = () => {
+                window.location.href = "login.html";
+            };
+        }
+    }
+
+});
+</script>
+</body>
+</html>

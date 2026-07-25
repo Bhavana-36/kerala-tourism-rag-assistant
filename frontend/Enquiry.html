@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Enquiry</title>
+    <link rel="stylesheet" href="Enquiry.css">
+    <link rel="stylesheet" href="chatbot.css">    
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <ul>
+            <li><a href="./MainPage.html">HOME</a></li>
+            <li><a href="./mustvisit.html">MUST VISIT PLACES</a></li>
+            <li><a href="./Destinations.html">DESTINATIONS</a></li>
+            <li><a href="./Enquiry.html">ENQUIRY</a></li>
+            <li><a href="./Contact.html">CONTACT</a></li>
+        </ul>
+    </div>
+
+    <!-- FORM -->
+    <div class="container">
+        <div class="form-box">
+            <h2>ENQUIRY</h2>
+
+            <form onsubmit="return fun()" action="ThankYou.html">
+                <div class="form-grid">
+
+                    <input type="text" id="a" placeholder="Name">
+                    <input type="email" id="b" placeholder="Email">
+
+                    <input type="text" id="c" placeholder="Country / City">
+                    <input type="text" id="p" placeholder="Destination Place">
+                    <input type="text" id="d" placeholder="Contact Number">
+
+                    <input type="date" id="ad">
+                    <input type="date" id="dd">
+
+                    <input type="number" id="ee" placeholder="Adults">
+                    <input type="number" id="f" placeholder="Children">
+
+                    <input type="number" id="g" placeholder="Rooms" class="full">
+
+                    <input type="text" id="h" placeholder="Additional Info" class="full">
+
+                </div>
+
+                <button class="btn">Submit</button>
+            </form>
+        </div>
+    </div>
+<!-- Chatbot Container -->
+<div id="chatbot-container">
+    
+    <!-- Chat Icon Button -->
+    <div id="chatbot-toggle">
+        <img src="./Ai chatbox.jpg">
+    </div>
+
+    <!-- Chat Window -->
+    <div id="chatbot-box" class="hidden">
+
+       <div class="chat-header">
+    <span>AI Assistant</span>
+
+    <div class="chat-controls">
+        <button id="fullscreen-btn">⛶</button>
+        <button id="close-chat">✖</button>
+    </div>
+</div>
+
+        <!-- Messages -->
+        <div id="chat-messages"></div>
+
+        <!-- Suggestions -->
+        <div id="suggestions"></div>
+
+        <!-- Input -->
+        <div class="chat-input">
+            <input type="text" id="user-input" placeholder="Ask something..." />
+            <button onclick="sendMessage()">➤</button>
+        </div>
+
+    </div>
+</div>
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Kerala Tourism</p>
+</footer>
+
+<script src="chatbot.js" defer></script>
+ <script>
+function fun() {
+
+    let fields = ["a","b","c","d","p","ee","f","g"];
+
+    // ✅ Validation
+    for(let i=0;i<fields.length;i++){
+        let input = document.getElementById(fields[i]);
+        if(input.value === ""){
+            input.style.border = "1px solid red";
+            input.focus();
+            return false;
+        } else {
+            input.style.border = "1px solid #00c6ff";
+        }
+    }
+
+    // ✅ Collect Data (MATCHING MODEL)
+    const data = {
+        name: document.getElementById("a").value,
+        email: document.getElementById("b").value,
+        country: document.getElementById("c").value,
+        contact: document.getElementById("d").value,
+        arrivalDate: document.getElementById("ad").value,
+        departureDate: document.getElementById("dd").value,
+        place: document.getElementById("p").value,   // 👈 NEW
+        adults: parseInt(document.getElementById("ee").value),
+        children: parseInt(document.getElementById("f").value),
+        rooms: parseInt(document.getElementById("g").value),
+        info: document.getElementById("h").value
+    };
+
+    // ✅ API Call
+    fetch("http://localhost:8080/enquiry", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => response.text())
+    .then(result => {
+        window.location.href = "ThankYou.html";
+    })
+    .catch(error => {
+        alert("Error saving enquiry ❌");
+        console.error(error);
+    });
+
+    return false;
+}
+</script>
+</body>
+</html>

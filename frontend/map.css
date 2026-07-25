@@ -1,0 +1,318 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:linear-gradient(to bottom,#f8fbff,#eef3f8);
+    color:#2c2c2c;
+}
+
+
+/* NAVBAR */
+.navbar {
+    position: fixed;
+    width: 100%;
+    padding: 15px 30px;
+
+    display: flex;
+    align-items: center;
+
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+}
+
+/* LEFT (empty for balance) */
+.nav-left {
+    flex: 1;
+}
+
+/* CENTER MENU */
+.nav-menu {
+    flex: 2;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    list-style: none;
+}
+
+/* NAV LINKS */
+.nav-menu a {
+    color: white;
+    text-decoration: none;
+    position: relative;
+}
+
+/* HOVER UNDERLINE */
+.nav-menu a::after {
+    content: "";
+    width: 0;
+    height: 2px;
+    background: cyan;
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    transition: 0.3s;
+}
+
+.nav-menu a:hover::after {
+    width: 100%;
+}
+
+/* RIGHT USER SECTION */
+.user-section {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+}
+
+/* USER NAME */
+#userName {
+    color: white;
+    font-size: 14px;
+}
+
+/* USER ICON */
+#userIcon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    cursor: pointer;
+
+    background: white;
+    padding: 3px;
+
+    transition: 0.3s;
+}
+
+/* HOVER EFFECT */
+#userIcon:hover {
+    transform: scale(1.1);
+}
+
+/* HERO */
+.hero{
+    height:90vh;
+    background:url('./munnar-1-.jpg') center/cover no-repeat;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    position:relative;
+    text-align:center;
+}
+
+.overlay{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:linear-gradient(to top,rgba(0,0,0,0.6),rgba(0,0,0,0.2));
+}
+
+.hero h1{
+    font-size:64px;
+    z-index:1;
+    letter-spacing:2px;
+}
+
+.hero p{
+    z-index:1;
+    font-size:18px;
+    opacity:0.9;
+}
+
+/* SECTIONS */
+.section{
+    padding:55px 8%;
+    text-align:center;
+}
+
+.section h2{
+    margin-bottom:12px;
+    color:#023b55;
+    font-size:26px;
+}
+
+.section p{
+    max-width:600px;
+    margin:auto;
+    line-height:1.6;
+    font-size:15px;
+}
+
+/* SOFT SECTION DIFFERENCE */
+.alt-bg{
+    background:linear-gradient(to right,#f2f6fb,#edf2f7);
+}
+
+/* GRID */
+.grid{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    flex-wrap:wrap;
+    margin-top:20px;
+}
+
+/* FLOAT GLASS BOX */
+.box{
+    width:190px;
+    padding:15px;
+    border-radius:10px;
+    background:rgba(255,255,255,0.7);
+    backdrop-filter: blur(10px);
+    box-shadow:0 6px 15px rgba(0,0,0,0.08);
+    transition:all 0.3s ease;
+}
+
+/* FLOAT EFFECT */
+.box:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 25px rgba(0,0,0,0.15);
+}
+
+/* CARD SECTION */
+.card-container{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:18px;
+    margin-top:20px;
+}
+
+/* IMAGE CARD */
+.card{
+    width:210px;
+    border-radius:12px;
+    overflow:hidden;
+    background:white;
+    box-shadow:0 6px 15px rgba(0,0,0,0.08);
+    transition:all 0.3s ease;
+}
+
+/* IMAGE */
+.card img{
+    width:100%;
+    height:140px;
+    object-fit:cover;
+    transition:0.4s;
+}
+
+/* HOVER MAGIC */
+.card:hover{
+    transform:translateY(-10px) scale(1.02);
+    box-shadow:0 18px 30px rgba(0,0,0,0.18);
+}
+
+.card:hover img{
+    transform:scale(1.12);
+}
+
+/* TEXT */
+.card h3{
+    padding:10px;
+    font-size:14px;
+}
+
+/* ACTIVITIES (CHIPS STYLE) */
+.activities{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-top:20px;
+}
+
+.activities div{
+    padding:8px 16px;
+    background:white;
+    border-radius:30px;
+    font-size:13px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+/* FLOAT MINI */
+.activities div:hover{
+    transform:translateY(-5px);
+    background:#023b55;
+    color:white;
+}
+
+/* HOTEL TEXT */
+.hotel-text{
+    max-width:500px;
+    margin:auto;
+    line-height:1.6;
+    font-size:15px;
+}
+
+/* CTA (PREMIUM LOOK) */
+.cta{
+    padding:60px;
+    text-align:center;
+    background:linear-gradient(to right,#023b55,#035d82);
+    color:white;
+}
+
+.cta h2{
+    font-size:26px;
+}
+
+.cta button{
+    margin-top:15px;
+    padding:10px 28px;
+    border:none;
+    border-radius:25px;
+    background:white;
+    color:#023b55;
+    font-weight:500;
+    cursor:pointer;
+    transition:all 0.3s;
+}
+
+/* GUIDE STYLE */
+.guide{
+    text-align:left;
+    max-width:800px;
+    margin:auto;
+}
+
+.guide h2{
+    text-align:center;
+}
+
+/* BLOCK SECTIONS */
+.guide-block{
+    margin-top:20px;
+}
+
+.guide-block h3{
+    color:#034058;
+    margin-bottom:5px;
+}
+
+/* LIST STYLE */
+.guide-list{
+    margin-top:20px;
+    padding-left:20px;
+    line-height:1.8;
+}
+/* BUTTON FLOAT */
+.cta button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+/* FOOTER */
+footer {
+    padding: 20px;
+    text-align: center;
+    background: rgb(245, 240, 240);
+    color: rgb(21, 17, 17);
+}

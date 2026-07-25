@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kollam Tourism</title>
+
+<link rel="stylesheet" href="map.css">
+<link rel="stylesheet" href="chatbot.css">
+
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="nav-left"></div>
+
+    <ul class="nav-menu">
+        <li><a href="./Home.html">HOME</a></li>
+        <li><a href="./mustvisit.html">MUST VISIT</a></li>
+        <li><a href="./Destinations.html">DESTINATIONS</a></li>
+        <li><a href="./Enquiry.html">ENQUIRY</a></li>
+        <li><a href="./Contact.html">CONTACT</a></li>
+    </ul>
+
+    <div class="user-section">
+        <span id="userName"></span>
+        <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" id="userIcon">
+    </div>
+
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="overlay"></div>
+    <h1>KOLLAM</h1>
+    <p>Gateway to Kerala Backwaters</p>
+</section>
+
+<!-- INTRO -->
+<section class="section guide">
+    <h2>Kollam Backwaters – Kerala Travel Guide</h2>
+
+    <p>
+        Kollam is one of the most beautiful backwater destinations in Kerala, located along the scenic Ashtamudi Lake.
+    </p>
+
+    <p>
+        Known for its peaceful waterways, houseboat cruises, and cultural richness, Kollam attracts travelers from across the world.
+    </p>
+</section>
+
+<!-- BEST TIME -->
+<section class="section alt-bg guide">
+    <h2>Best Time to Visit</h2>
+
+    <p>
+        September to February is the best time to visit Kollam, with cool weather, misty mornings, and perfect conditions for houseboat rides.
+    </p>
+</section>
+
+<!-- ATTRACTIONS -->
+<section class="section">
+    <h2>Tourist Attractions</h2>
+
+    <div class="card-container">
+
+        <div class="card">
+            <img src="./kollam-beach.jpg">
+            <h3>Kollam Beach</h3>
+            <p>Perfect for relaxing, canal cruises, and scenic views.</p>
+        </div>
+
+        <div class="card">
+            <img src="./Mata-Amritanandamayi-Math.jpg">
+            <h3>Mata Amritanandamayi Math</h3>
+            <p>A spiritual center known for peace, meditation, and devotion.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <h2>Plan Your Trip to Kollam</h2>
+    <p>Experience Kerala’s serene backwaters</p>
+    <button onclick="location.href='./Enquiry.html'">ENQUIRY NOW</button>
+</section>
+<!-- Chatbot Container -->
+<div id="chatbot-container">
+    
+    <!-- Chat Icon Button -->
+    <div id="chatbot-toggle">
+        <img src="./Ai chatbox.jpg">
+    </div>
+
+    <!-- Chat Window -->
+    <div id="chatbot-box" class="hidden">
+
+       <div class="chat-header">
+    <span>AI Assistant</span>
+
+    <div class="chat-controls">
+        <button id="fullscreen-btn">⛶</button>
+        <button id="close-chat">✖</button>
+    </div>
+</div>
+
+        <!-- Messages -->
+        <div id="chat-messages"></div>
+
+        <!-- Suggestions -->
+        <div id="suggestions"></div>
+
+        <!-- Input -->
+        <div class="chat-input">
+            <input type="text" id="user-input" placeholder="Ask something..." />
+            <button onclick="sendMessage()">➤</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Kerala Tourism</p>
+</footer>
+
+<!-- JS -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="chatbot.js" defer></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    // =====================
+    // AOS INIT
+    // =====================
+    AOS.init();
+
+    // =====================
+    // SLIDER AUTO CHANGE
+    // =====================
+    const slides = document.querySelectorAll(".slide");
+    let index = 0;
+
+    if (slides.length > 0) {
+        setInterval(() => {
+            slides[index].classList.remove("active");
+            index = (index + 1) % slides.length;
+            slides[index].classList.add("active");
+        }, 4000);
+    }
+
+    // =====================
+    // USER LOGIN HANDLING
+    // =====================
+    const user = JSON.parse(localStorage.getItem("user"));
+    const userNameSpan = document.getElementById("userName");
+    const userIcon = document.getElementById("userIcon");
+
+    if (userNameSpan && userIcon) {
+
+        if (user) {
+            userNameSpan.textContent = user.userName;
+
+            userIcon.onclick = () => {
+                if (confirm("Logout?")) {
+                    localStorage.clear();
+                    window.location.href = "login.html";
+                }
+            };
+
+        } else {
+            userNameSpan.textContent = "";
+
+            userIcon.onclick = () => {
+                window.location.href = "login.html";
+            };
+        }
+    }
+
+});
+</script>
+</body>
+</html>

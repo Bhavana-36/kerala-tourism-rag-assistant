@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cochin Backwaters</title>
+
+<link rel="stylesheet" href="alleppeybackwater.css">
+ <link rel="stylesheet" href="chatbot.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+<ul>
+<li><a href="./home.html">HOME</a></li>
+<li><a href="./mustvisit.html">MUST VISIT</a></li>
+<li><a href="./destinations.html">DESTINATIONS</a></li>
+<li><a href="./enquiry.html">ENQUIRY</a></li>
+<li><a href="./contact.html">CONTACT</a></li>
+</ul>
+</div>
+
+<!-- HERO -->
+<div class="hero" style="background-image: url('./Cochin.jpg');">
+<h1 data-aos="zoom-in">COCHIN</h1>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+<div class="info-card" data-aos="fade-up">
+<h2 class="title">Cochin Backwaters in Kerala</h2>
+
+<p>
+Cochin (Kochi), known as the “Queen of the Arabian Sea”, is one of the most vibrant 
+backwater destinations in Kerala. Located along the Vembanad Lake, it blends history, 
+culture, and scenic beauty.
+</p>
+
+<p>
+Backwater cruises in Cochin offer a unique experience where visitors can explore 
+historic landmarks, colonial architecture, and the charm of Kerala’s waterways.
+</p>
+</div>
+
+<div class="highlight-box" data-aos="zoom-in">
+<h3>🌤 Best Time to Visit</h3>
+<p>
+October to February is the best time to visit Cochin. The weather is cool, pleasant, 
+and perfect for enjoying backwater cruises.
+</p>
+</div>
+
+</div>
+
+<!-- ATTRACTIONS -->
+<h2 class="section-title" data-aos="fade-up">Nearby Attractions</h2>
+
+<div class="container">
+
+<div class="card" data-aos="fade-up">
+<img src="./Paradesi-Synagogue.jpg">
+<div class="overlay">
+<h3>Paradesi Synagogue</h3>
+<p>Historic synagogue showcasing culture and heritage.</p>
+</div>
+</div>
+
+<div class="card" data-aos="fade-up">
+<img src="./fort-kochi.jpg">
+<div class="overlay">
+<h3>Fort Kochi</h3>
+<p>Famous for colonial buildings and seaside views.</p>
+</div>
+</div>
+
+<div class="card" data-aos="fade-up">
+<img src="./Mata-Amritanandamayi-Math.jpg">
+<div class="overlay">
+<h3>Mattancherry Palace</h3>
+<p>Also called Dutch Palace with rich architecture.</p>
+</div>
+</div>
+
+</div>
+<!-- Chatbot Container -->
+<div id="chatbot-container">
+    
+    <!-- Chat Icon Button -->
+    <div id="chatbot-toggle">
+        <img src="./Ai chatbox.jpg">
+    </div>
+
+    <!-- Chat Window -->
+    <div id="chatbot-box" class="hidden">
+
+        <!-- Header -->
+        <div class="chat-header">
+            <span>AI Assistant</span>
+            <button id="close-chat">✖</button>
+        </div>
+
+        <!-- Messages -->
+        <div id="chat-messages"></div>
+
+        <!-- Suggestions -->
+        <div id="suggestions"></div>
+
+        <!-- Input -->
+        <div class="chat-input">
+            <input type="text" id="user-input" placeholder="Ask something..." />
+            <button onclick="sendMessage()">➤</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+<p>© 2026 Kerala Tourism</p>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="chatbot.js" defer></script>
+<script>
+AOS.init({duration:1000});
+</script>
+
+</body>
+</html>

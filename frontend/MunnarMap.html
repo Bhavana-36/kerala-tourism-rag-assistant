@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Munnar Tourism</title>
+
+<link rel="stylesheet" href="map.css">
+<link rel="stylesheet" href="chatbot.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+    <div class="nav-left"></div>
+
+    <ul class="nav-menu">
+        <li><a href="./Home.html">HOME</a></li>
+        <li><a href="./mustvisit.html">MUST VISIT</a></li>
+        <li><a href="./Destinations.html">DESTINATIONS</a></li>
+        <li><a href="./Enquiry.html">ENQUIRY</a></li>
+        <li><a href="./Contact.html">CONTACT</a></li>
+    </ul>
+
+    <div class="user-section">
+        <span id="userName"></span>
+        <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" id="userIcon">
+    </div>
+
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="overlay"></div>
+    <h1>MUNNAR</h1>
+    <p>Kerala’s Most Beautiful Hill Station</p>
+</section>
+
+
+<!-- INTRO -->
+<section class="section guide">
+    <h2>Munnar Tourism – Kerala Travel Guide</h2>
+
+    <p>
+        One of the most scenic hill stations in Kerala, Munnar is a paradise of tea gardens,
+        misty hills, and breathtaking landscapes. Located at 1,600 meters above sea level,
+        it attracts travelers seeking both relaxation and adventure.
+    </p>
+
+    <p>
+        From wildlife spotting to trekking and peaceful stays, Munnar offers a complete
+        travel experience for nature lovers and tourists.
+    </p>
+</section>
+
+<!-- HOW TO REACH -->
+<section class="section alt-bg guide">
+    <h2>How to Reach Munnar</h2>
+
+    <div class="guide-block">
+        <h3>🚗 By Road</h3>
+        <p>
+            Munnar is well connected by road with major cities like Bangalore, Kochi,
+            and Wayanad. Regular buses and taxis are available.
+        </p>
+    </div>
+
+    <div class="guide-block">
+        <h3>🚆 By Train</h3>
+        <p>
+            The nearest railway stations are Aluva and Madurai, located around 130 km away.
+        </p>
+    </div>
+
+    <div class="guide-block">
+        <h3>✈ By Air</h3>
+        <p>
+            Cochin International Airport is the nearest airport, about 125 km from Munnar.
+        </p>
+    </div>
+</section>
+
+<!-- BEST TIME -->
+<section class="section guide">
+    <h2>Best Time to Visit</h2>
+
+    <div class="guide-block">
+        <h3>Winter (Dec – Feb)</h3>
+        <p>Perfect climate with misty views and cool weather.</p>
+    </div>
+
+    <div class="guide-block">
+        <h3>Summer (Mar – May)</h3>
+        <p>Pleasant weather ideal for sightseeing.</p>
+    </div>
+
+    <div class="guide-block">
+        <h3>Monsoon (Jun – Sep)</h3>
+        <p>Green landscapes and peaceful atmosphere.</p>
+    </div>
+</section>
+
+<!-- PLACES (keep cards here only) -->
+<section class="section alt-bg">
+    <h2>Places to Visit</h2>
+
+    <div class="card-container">
+
+        <div class="card">
+            <img src="./Eravikulam National Park.jpg">
+            <h3>Eravikulam National Park</h3>
+        </div>
+
+        <div class="card">
+            <img src="./Anamudi Peak.jpg">
+            <h3>Anamudi Peak</h3>
+        </div>
+
+        <div class="card">
+            <img src="./Mattupetty Dam.jpg">
+            <h3>Mattupetty Dam</h3>
+        </div>
+
+        <div class="card">
+            <img src="./Top Station.jpg">
+            <h3>Top Station</h3>
+        </div>
+
+        <div class="card">
+            <img src="./Tea Museum.jpg">
+            <h3>Tea Museum</h3>
+        </div>
+
+    </div>
+</section>
+
+<!-- THINGS TO DO -->
+<section class="section guide">
+    <h2>Things to Do</h2>
+
+    <ul class="guide-list">
+        <li>Wildlife Safari in Eravikulam National Park</li>
+        <li>Paragliding over tea gardens</li>
+        <li>Trekking to Anamudi Peak</li>
+        <li>Sightseeing and photography</li>
+    </ul>
+</section>
+
+<!-- HOTELS -->
+<section class="section alt-bg guide">
+    <h2>Hotels in Munnar</h2>
+
+    <p>
+        Munnar offers a wide range of accommodation options including luxury resorts,
+        budget hotels, and homestays. Visitors can choose based on their preferences
+        and enjoy the scenic beauty of this hill station.
+    </p>
+</section>
+<!-- CTA -->
+<section class="cta">
+    <h2>Plan Your Trip to Munnar</h2>
+    <p>Start your unforgettable journey today</p>
+    <button>ENQUIRY NOW</button>
+</section>
+<!-- Chatbot Container -->
+<div id="chatbot-container">
+    
+    <!-- Chat Icon Button -->
+    <div id="chatbot-toggle">
+        <img src="./Ai chatbox.jpg">
+    </div>
+
+    <!-- Chat Window -->
+    <div id="chatbot-box" class="hidden">
+
+       <div class="chat-header">
+    <span>AI Assistant</span>
+
+    <div class="chat-controls">
+        <button id="fullscreen-btn">⛶</button>
+        <button id="close-chat">✖</button>
+    </div>
+</div>
+
+        <!-- Messages -->
+        <div id="chat-messages"></div>
+
+        <!-- Suggestions -->
+        <div id="suggestions"></div>
+
+        <!-- Input -->
+        <div class="chat-input">
+            <input type="text" id="user-input" placeholder="Ask something..." />
+            <button onclick="sendMessage()">➤</button>
+        </div>
+
+    </div>
+</div>
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Kerala Tourism</p>
+</footer>
+
+<!-- JS -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="chatbot.js" defer></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    // =====================
+    // AOS INIT
+    // =====================
+    AOS.init();
+
+    // =====================
+    // SLIDER AUTO CHANGE
+    // =====================
+    const slides = document.querySelectorAll(".slide");
+    let index = 0;
+
+    if (slides.length > 0) {
+        setInterval(() => {
+            slides[index].classList.remove("active");
+            index = (index + 1) % slides.length;
+            slides[index].classList.add("active");
+        }, 4000);
+    }
+
+    // =====================
+    // USER LOGIN HANDLING
+    // =====================
+    const user = JSON.parse(localStorage.getItem("user"));
+    const userNameSpan = document.getElementById("userName");
+    const userIcon = document.getElementById("userIcon");
+
+    if (userNameSpan && userIcon) {
+
+        if (user) {
+            userNameSpan.textContent = user.userName;
+
+            userIcon.onclick = () => {
+                if (confirm("Logout?")) {
+                    localStorage.clear();
+                    window.location.href = "login.html";
+                }
+            };
+
+        } else {
+            userNameSpan.textContent = "";
+
+            userIcon.onclick = () => {
+                window.location.href = "login.html";
+            };
+        }
+    }
+
+});
+</script>
+</body>
+</html>

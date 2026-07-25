@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kasaragod Backwaters</title>
+
+<link rel="stylesheet" href="kasaragod.css">
+<link rel="stylesheet" href="chatbot.css">
+
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+<ul>
+        <li><a href="./Home.html">HOME</a></li>
+        <li><a href="./mustvisit.html">MUST VISIT</a></li>
+        <li><a href="./Destinations.html">DESTINATIONS</a></li>
+        <li><a href="./Enquiry.html">ENQUIRY</a></li>
+        <li><a href="./Contact.html">CONTACT</a></li>
+    </ul>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+<h1 data-aos="zoom-in">KASARAGOD</h1>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+<div class="info-card" data-aos="fade-up">
+<h2 class="title">Kasaragod Backwaters in Kerala</h2>
+
+<p>
+Kasaragod, located on the northern tip of Kerala, is one of the most scenic backwater destinations. 
+With rivers, beaches, forts, and cultural richness, this region offers a peaceful and unexplored 
+backwater experience for travelers.
+</p>
+
+<p>
+The Chandragiri River flowing through Kasaragod creates serene backwater stretches, perfect for 
+relaxation and exploration of Kerala’s natural beauty and traditions.
+</p>
+</div>
+
+<div class="highlight-box" data-aos="zoom-in">
+<h3>🌤 Best Time to Visit</h3>
+<p>
+Winter season is the best time to visit Kasaragod backwaters. The weather remains calm, cool, and 
+perfect for enjoying peaceful backwater rides.
+</p>
+</div>
+
+</div>
+
+<!-- ATTRACTIONS -->
+<h2 class="section-title" data-aos="fade-up">Nearby Attractions</h2>
+
+<div class="container">
+
+<div class="card" data-aos="fade-up">
+<img src="./Bekal-Fort-Beach.jpg">
+<div class="overlay">
+<h3>Bekal Fort & Beach</h3>
+<p>Famous fort with stunning Arabian Sea views.</p>
+</div>
+</div>
+
+<div class="card" data-aos="fade-up">
+<img src="./Kappil-Beach.jpg">
+<div class="overlay">
+<h3>Kappil Beach</h3>
+<p>Beautiful beach with calm backwater surroundings.</p>
+</div>
+</div>
+
+<div class="card" data-aos="fade-up">
+<img src="./Ananthapura-Temple.jpg">
+<div class="overlay">
+<h3>Ananthapura Temple</h3>
+<p>Unique temple located in the middle of a lake.</p>
+</div>
+</div>
+
+</div>
+<!-- Chatbot Container -->
+<div id="chatbot-container">
+    
+    <!-- Chat Icon Button -->
+    <div id="chatbot-toggle">
+        <img src="./Ai chatbox.jpg">
+    </div>
+
+    <!-- Chat Window -->
+    <div id="chatbot-box" class="hidden">
+
+        <!-- Header -->
+        <div class="chat-header">
+            <span>AI Assistant</span>
+            <button id="close-chat">✖</button>
+        </div>
+
+        <!-- Messages -->
+        <div id="chat-messages"></div>
+
+        <!-- Suggestions -->
+        <div id="suggestions"></div>
+
+        <!-- Input -->
+        <div class="chat-input">
+            <input type="text" id="user-input" placeholder="Ask something..." />
+            <button onclick="sendMessage()">➤</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+<p>© 2026 Kerala Tourism</p>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="chatbot.js" defer></script>
+<script>
+AOS.init({duration:1000});
+</script>
+
+</body>
+</html>

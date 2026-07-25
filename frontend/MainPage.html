@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kerala Tourism</title>
+    <link rel="stylesheet" href="mainpage.css">
+    <link rel="stylesheet" href="chatbot.css">
+</head>
+<body>
+
+<section class="background">
+
+    <nav class="navbar">
+        <ul>
+            <li><a href="./MainPage.html">HOME</a></li>
+            <li><a href="./mustvisit.html">MUST VISIT</a></li>
+            <li><a href="./Destinations.html">DESTINATIONS</a></li>
+            <li><a href="./Enquiry.html">ENQUIRY</a></li>
+            <li><a href="./Contact.html">CONTACT</a></li>
+        </ul>
+    </nav>
+
+    <div class="content">
+        <div class="hero-box">
+            <span class="tag">Explore Kerala With AI Tourism Guide</span>
+
+            <h1>GOD'S OWN COUNTRY</h1>
+            <h2>KERALA</h2>
+
+            <p>
+                Discover beautiful destinations, beaches, hill stations,
+                waterfalls and cultural places with smart AI-powered tourism guidance.
+            </p>
+
+            <div class="buttons">
+                <a href="./Destinations.html" class="btn primary">Explore Places</a>
+                <a href="./Enquiry.html" class="btn secondary">Plan Trip</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div>
+            <h3>50+</h3>
+            <p>Destinations</p>
+        </div>
+        <div>
+            <h3>AI</h3>
+            <p>Travel Assistant</p>
+        </div>
+        <div>
+            <h3>24/7</h3>
+            <p>Guide Support</p>
+        </div>
+    </div>
+
+    <div class="scroll-down">Scroll ↓</div>
+
+</section>
+
+<section class="features">
+    <h2>Why Choose Our Kerala Tourism Guide?</h2>
+
+    <div class="feature-container">
+        <div class="feature-card">
+            <h3>🌴 Best Places</h3>
+            <p>Explore top tourist destinations like Munnar, Alleppey, Wayanad and Varkala.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>🤖 AI Chatbot</h3>
+            <p>Ask tourism-related questions and get instant smart travel suggestions.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>📍 Easy Navigation</h3>
+            <p>Simple and clean website design to find places, enquiries and contact details.</p>
+        </div>
+    </div>
+</section>
+
+<button id="topBtn">↑</button>
+
+<!-- Chatbot Container -->
+<div id="chatbot-container">
+    
+    <!-- Chat Icon Button -->
+    <div id="chatbot-toggle">
+        <img src="./Ai chatbox.jpg">
+    </div>
+
+    <!-- Chat Window -->
+    <div id="chatbot-box" class="hidden">
+
+       <div class="chat-header">
+    <span>AI Assistant</span>
+
+    <div class="chat-controls">
+        <button id="fullscreen-btn">⛶</button>
+        <button id="close-chat">✖</button>
+    </div>
+</div>
+
+        <!-- Messages -->
+        <div id="chat-messages"></div>
+
+        <!-- Suggestions -->
+        <div id="suggestions"></div>
+
+        <!-- Input -->
+        <div class="chat-input">
+            <input type="text" id="user-input" placeholder="Ask something..." />
+            <button onclick="sendMessage()">➤</button>
+        </div>
+
+    </div>
+</div>
+<script src="mainpage.js"></script>
+<script src="chatbot.js" defer></script>
+</body>
+</html>

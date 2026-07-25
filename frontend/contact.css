@@ -1,0 +1,112 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* BACKGROUND */
+body{
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                url('./munnar-1-.jpg') no-repeat center/cover;
+    color: white;
+    min-height: 100vh;
+}
+
+/* NAVBAR */
+.navbar{
+    width: 100%;
+    padding: 20px 0;
+    position: fixed;
+    top: 0;
+    display: flex;
+    justify-content: center;
+    background: rgba(0,0,0,0.3);
+    backdrop-filter: blur(10px);
+}
+
+.navbar ul{
+    display: flex;
+    gap: 40px;
+}
+
+.navbar ul li{
+    list-style: none;
+}
+
+.navbar ul li a{
+    text-decoration: none;
+    color: white;
+    font-size: 14px;
+    letter-spacing: 1px;
+    position: relative;
+}
+
+.navbar ul li a::after{
+    content: '';
+    width: 0;
+    height: 2px;
+    background: #00c6ff;
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    transition: 0.4s;
+}
+
+.navbar ul li a:hover::after{
+    width: 100%;
+}
+
+/* CONTAINER */
+.container{
+    padding-top: 120px;
+    text-align: center;
+}
+
+/* HEADINGS */
+h1{
+    font-size: 40px;
+    letter-spacing: 2px;
+}
+
+h2{
+    margin-bottom: 30px;
+    color: #00c6ff;
+}
+
+/* CONTACT BOX */
+.contact-box{
+    width: 80%;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+/* CARD */
+.card{
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    transition: 0.3s;
+}
+
+.card:hover{
+    transform: translateY(-5px);
+}
+
+.card h3{
+    margin-bottom: 10px;
+    color: #00c6ff;
+}
+
+.card p{
+    margin: 5px 0;
+}
+
+/* FULL WIDTH CARD */
+.full{
+    grid-column: span 2;
+}

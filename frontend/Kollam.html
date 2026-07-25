@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kollam - Kerala Tourism</title>
+
+    <link rel="stylesheet" href="mustVisitPlaces.css">
+    <link rel="stylesheet" href="chatbot.css">
+
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="nav-left"></div>
+
+    <ul class="nav-menu">
+        <li><a href="./MainPage.html">HOME</a></li>
+        <li><a href="./mustvisit.html">MUST VISIT</a></li>
+        <li><a href="./Destinations.html">DESTINATIONS</a></li>
+        <li><a href="./Enquiry.html">ENQUIRY</a></li>
+        <li><a href="./Contact.html">CONTACT</a></li>
+    </ul>
+
+    <div class="user-section">
+        <span id="userName"></span>
+        <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" id="userIcon">
+    </div>
+
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="overlay"></div>
+    <div class="hero-text" data-aos="fade-up">
+        <h1>Kollam</h1>
+        <p>Gateway to Kerala Backwaters</p>
+    </div>
+</section>
+
+<!-- CONTENT -->
+<section class="content" data-aos="fade-up">
+
+    <p>
+        <b>Kollam</b> is a historic port city in Kerala, known for its beautiful backwaters,
+        lakes, and serene beaches. It is one of the oldest trading centers in India and offers
+        a perfect mix of history and nature.
+    </p>
+
+    <p>
+        Surrounded by the Arabian Sea and the scenic <b>Ashtamudi Lake</b>, Kollam is famous
+        for its houseboat cruises, cashew industry, and peaceful environment.
+    </p>
+
+    <p>
+        Visitors can enjoy boating, beach walks, and explore the rich cultural traditions
+        that make Kollam a unique destination in Kerala tourism.
+    </p>
+
+</section>
+
+<!-- INFO CARDS -->
+<section class="info" data-aos="zoom-in">
+
+    <div class="info-card">
+        <h3>Best Time</h3>
+        <p>August – March</p>
+    </div>
+
+    <div class="info-card">
+        <h3>Top Attractions</h3>
+        <p>Ashtamudi Lake, Kollam Beach, Thangasseri</p>
+    </div>
+
+    <div class="info-card">
+        <h3>Nearest Station</h3>
+        <p>Kollam Junction</p>
+    </div>
+
+</section>
+
+<!-- ATTRACTIONS -->
+<section class="attractions" data-aos="fade-up">
+
+    <h2>Top Attractions</h2>
+
+    <div class="attraction-container">
+
+        <div class="attraction-card">Ashtamudi Lake</div>
+        <div class="attraction-card">Kollam Beach</div>
+        <div class="attraction-card">Thangasseri Lighthouse</div>
+        <div class="attraction-card">Palaruvi Waterfalls</div>
+        <div class="attraction-card">Thenmala</div>
+        <div class="attraction-card">Sasthamkotta Lake</div>
+
+    </div>
+
+</section>
+
+<!-- WEATHER -->
+<section class="weather" data-aos="fade-up">
+
+    <h2>Best Time to Visit</h2>
+
+    <div class="weather-container">
+
+        <div class="weather-card summer">
+            <h3>☀️ Summer</h3>
+            <p>March – May</p>
+        </div>
+
+        <div class="weather-card winter">
+            <h3>❄️ Winter</h3>
+            <p>October – February</p>
+        </div>
+
+        <div class="weather-card monsoon">
+            <h3>🌧️ Monsoon</h3>
+            <p>June – September</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" data-aos="fade-up">
+
+    <div class="img-item">
+        <img src="./Kollam.jpg">
+        <p>Kollam Backwaters</p>
+    </div>
+
+    <div class="img-item">
+        <img src="./Ashtamudi.jpg">
+        <p>Ashtamudi Lake</p>
+    </div>
+
+    <div class="img-item">
+        <img src="./KollamBeach.jpg">
+        <p>Kollam Beach</p>
+    </div>
+
+</section>
+<!-- Chatbot Container -->
+<div id="chatbot-container">
+    
+    <!-- Chat Icon Button -->
+    <div id="chatbot-toggle">
+        <img src="./Ai chatbox.jpg">
+    </div>
+
+    <!-- Chat Window -->
+    <div id="chatbot-box" class="hidden">
+
+       <div class="chat-header">
+    <span>AI Assistant</span>
+
+    <div class="chat-controls">
+        <button id="fullscreen-btn">⛶</button>
+        <button id="close-chat">✖</button>
+    </div>
+</div>
+
+        <!-- Messages -->
+        <div id="chat-messages"></div>
+
+        <!-- Suggestions -->
+        <div id="suggestions"></div>
+
+        <!-- Input -->
+        <div class="chat-input">
+            <input type="text" id="user-input" placeholder="Ask something..." />
+            <button onclick="sendMessage()">➤</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Kerala Tourism</p>
+</footer>
+
+<!-- JS -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="chatbot.js" defer></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    // =====================
+    // AOS INIT
+    // =====================
+    AOS.init();
+
+    // =====================
+    // SLIDER AUTO CHANGE
+    // =====================
+    const slides = document.querySelectorAll(".slide");
+    let index = 0;
+
+    if (slides.length > 0) {
+        setInterval(() => {
+            slides[index].classList.remove("active");
+            index = (index + 1) % slides.length;
+            slides[index].classList.add("active");
+        }, 4000);
+    }
+
+    // =====================
+    // USER LOGIN HANDLING
+    // =====================
+    const user = JSON.parse(localStorage.getItem("user"));
+    const userNameSpan = document.getElementById("userName");
+    const userIcon = document.getElementById("userIcon");
+
+    if (userNameSpan && userIcon) {
+
+        if (user) {
+            userNameSpan.textContent = user.userName;
+
+            userIcon.onclick = () => {
+                if (confirm("Logout?")) {
+                    localStorage.clear();
+                    window.location.href = "login.html";
+                }
+            };
+
+        } else {
+            userNameSpan.textContent = "";
+
+            userIcon.onclick = () => {
+                window.location.href = "login.html";
+            };
+        }
+    }
+
+});
+</script>
+
+</body>
+</html>
