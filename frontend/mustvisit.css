@@ -1,171 +1,230 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial;
+/* =========================================================
+   Must Visit page - destination picker
+   Dark photo background + frosted-glass panel (intentionally
+   different from the light destination pages).
+   ========================================================= */
+
+:root {
+    --deep: #0c2b35;
+    --teal: #0e7c86;
+    --aqua: #00eaff;
+    --blue: #5b86e5;
+    --cyan: #36d1dc;
+    --font-body: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
 }
 
-/* BACKGROUND */
-.hero {
-    height: 100vh;
-    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)),
-                url("./Alleppey.jpg") center/cover no-repeat;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--font-body);
+    background: #07181e;
+    -webkit-font-smoothing: antialiased;
 }
 
-/* NAVBAR */
+/* ======================= NAVBAR (same as the other pages) ======================= */
 .navbar {
+    width: min(92%, 1180px);
     position: fixed;
-    width: 100%;
-    padding: 15px 30px;
-
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 14px 28px;
     display: flex;
+    justify-content: space-between;
     align-items: center;
-
-    background: rgba(0,0,0,0.4);
-    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 60px;
     z-index: 1000;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
-/* LEFT (empty for balance) */
-.nav-left {
-    flex: 1;
-}
+.nav-left, .user-section { flex: 1; }
 
-/* CENTER MENU */
-.nav-menu {
-    flex: 2;
-    display: flex;
-    justify-content: center;
-    gap: 25px;
-    list-style: none;
-}
+.nav-menu { display: flex; gap: 30px; list-style: none; }
+.nav-menu li { position: relative; }
 
-/* NAV LINKS */
 .nav-menu a {
-    color: white;
+    color: #fff;
     text-decoration: none;
-    position: relative;
+    font-weight: 600;
+    letter-spacing: 1px;
+    font-size: 13px;
+    padding: 6px 0;
 }
 
-/* HOVER UNDERLINE */
-.nav-menu a::after {
+.nav-menu li::after {
     content: "";
     width: 0;
-    height: 2px;
-    background: cyan;
+    height: 3px;
+    background: var(--aqua);
     position: absolute;
-    bottom: -5px;
     left: 0;
-    transition: 0.3s;
+    bottom: -8px;
+    border-radius: 10px;
+    transition: width 0.4s;
 }
+.nav-menu li:hover::after { width: 100%; }
 
-.nav-menu a:hover::after {
-    width: 100%;
-}
-
-/* RIGHT USER SECTION */
 .user-section {
-    flex: 1;
     display: flex;
-    justify-content: flex-end;
     align-items: center;
-    gap: 10px;
-}
-
-/* USER NAME */
-#userName {
-    color: white;
+    justify-content: flex-end;
+    gap: 12px;
+    color: #fff;
+    font-weight: 600;
     font-size: 14px;
 }
 
-/* USER ICON */
 #userIcon {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
     cursor: pointer;
-
-    background: white;
+    background: #fff;
     padding: 3px;
+    transition: transform 0.3s;
+}
+#userIcon:hover { transform: scale(1.1); }
 
-    transition: 0.3s;
+/* ======================= BACKGROUND ======================= */
+.hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 120px 20px 50px;            /* keeps the panel clear of the navbar */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(circle at 20% 15%, rgba(0, 234, 255, 0.18), transparent 45%),
+        linear-gradient(rgba(5, 20, 26, 0.65), rgba(5, 20, 26, 0.88)),
+        var(--hero-img, url("./Alleppey.jpg")) center / cover no-repeat fixed;
 }
 
-/* HOVER EFFECT */
-#userIcon:hover {
-    transform: scale(1.1);
-}
-/* CONTENT PANEL */
+/* ======================= GLASS PANEL ======================= */
 .content {
+    width: min(100%, 980px);
     text-align: center;
-    color: white;
-
-    padding: 40px;
-    border-radius: 20px;
-
-    /* GLASS EFFECT */
-    background: rgba(255,255,255,0.1);
-    backdrop-filter: blur(15px);
-
-    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
-
-    animation: float 3s ease-in-out infinite;
+    color: #fff;
+    padding: 56px 44px 50px;
+    border-radius: 32px;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+    animation: rise 0.9s cubic-bezier(.2, .7, .2, 1) both;
 }
 
-/* FLOAT ANIMATION */
-@keyframes float {
-    0%,100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
+@keyframes rise {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.eyebrow {
+    display: inline-block;
+    padding: 7px 16px;
+    border-radius: 40px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.28);
 }
 
 .content h1 {
-    font-size: 40px;
-    margin-bottom: 20px;
+    font-family: var(--font-display);
+    font-size: clamp(34px, 5.5vw, 62px);
+    line-height: 1.1;
+    margin: 18px 0 16px;
 }
 
 .content p {
-    font-size: 16px;
-    margin-bottom: 30px;
+    font-size: 17px;
+    line-height: 1.7;
+    max-width: 640px;
+    margin: 0 auto 38px;
+    color: rgba(255, 255, 255, 0.85);
 }
 
-/* BUTTON GRID */
+/* ======================= DESTINATION TILES ======================= */
 .places {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+}
+
+.place {
+    position: relative;
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 15px;
-}
-
-/* BUTTON STYLE */
-.btn {
-    padding: 12px 20px;
-    border-radius: 30px;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 20px 10px 18px;
+    border-radius: 20px;
+    color: #fff;
     text-decoration: none;
-    color: white;
-    background: linear-gradient(135deg, #36d1dc, #5b86e5);
-
-    transition: 0.3s;
+    font-weight: 700;
+    font-size: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    z-index: 0;
 }
 
-/* HOVER EFFECT */
-.btn:hover {
-    transform: translateY(-5px) scale(1.05);
-
-    box-shadow: 
-        0 10px 20px rgba(0,0,0,0.3),
-        0 0 15px cyan;
+.place .icon {
+    font-size: 30px;
+    line-height: 1;
+    transition: transform 0.3s ease;
 }
 
-/* RESPONSIVE */
-@media(max-width: 768px) {
-    .content {
-        width: 90%;
-    }
+.place::before {                          /* gradient that fills in on hover */
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--cyan), var(--blue));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+}
 
-    .content h1 {
-        font-size: 28px;
-    }
+.place:hover,
+.place:focus-visible {
+    transform: translateY(-6px);
+    border-color: transparent;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35), 0 0 18px rgba(0, 234, 255, 0.45);
+    outline: none;
+}
+.place:hover::before,
+.place:focus-visible::before { opacity: 1; }
+.place:hover .icon { transform: scale(1.2) rotate(-6deg); }
+
+/* ======================= RESPONSIVE ======================= */
+@media (max-width: 900px) {
+    .places { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 720px) {
+    .navbar { padding: 10px 12px; gap: 8px; }
+    .nav-left, #userName { display: none; }
+    .nav-menu { gap: 8px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .nav-menu::-webkit-scrollbar { display: none; }
+    .nav-menu a { font-size: 10px; letter-spacing: 0; white-space: nowrap; }
+    .nav-menu li::after { display: none; }
+    .user-section { flex: none; }
+    #userIcon { width: 28px; height: 28px; }
+
+    .hero { padding-top: 100px; background-attachment: scroll; }
+    .content { padding: 38px 20px 32px; border-radius: 26px; }
+    .content p { font-size: 15px; margin-bottom: 28px; }
+    .places { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
 }

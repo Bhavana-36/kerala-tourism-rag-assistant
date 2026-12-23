@@ -1,131 +1,153 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kerala Destinations</title>
-
-    <link rel="stylesheet" href="destinations.css">
-    <link rel="stylesheet" href="chatbot.css">
-
-
-    <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kerala Destinations | Explore God's Own Country</title>
+<script>document.documentElement.classList.add("js");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="destinations.css">
+<link rel="stylesheet" href="chatbot.css">
 </head>
-
 <body>
 
-<!-- NAVBAR -->
-<header class="navbar">
-    
-    <nav class="navbar">
+<nav class="navbar">
 
-    <div class="nav-left"></div>
+        <div class="nav-left"></div>
 
-    <ul class="nav-menu">
-        <li><a href="./Home.html">HOME</a></li>
-        <li><a href="./mustvisit.html">MUST VISIT</a></li>
-        <li><a href="./Destinations.html">DESTINATIONS</a></li>
-        <li><a href="./Enquiry.html">ENQUIRY</a></li>
-        <li><a href="./Contact.html">CONTACT</a></li>
-    </ul>
+        <ul class="nav-menu">
+            <li><a href="./MainPage.html">HOME</a></li>
+            <li><a href="./mustvisit.html">MUST VISIT</a></li>
+            <li><a href="./Destinations.html" aria-current="page">DESTINATIONS</a></li>
+            <li><a href="./Enquiry.html">ENQUIRY</a></li>
+            <li><a href="./Contact.html">CONTACT</a></li>
+        </ul>
 
-    <div class="user-section">
-        <span id="userName"></span>
-        <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" id="userIcon">
+        <div class="user-section">
+            <span id="userName"></span>
+            <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" id="userIcon" alt="Account">
+        </div>
+
+    </nav>
+
+<header class="hero">
+  <div class="hero-text">
+    <span class="eyebrow">Explore Kerala</span>
+    <h1>Where will <em>Kerala</em> take you?</h1>
+    <p>Backwaters, misty hills, quiet beaches and spice-scented forests. Pick a destination and start planning.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#explore">Browse destinations &darr;</a>
+      <button class="btn ghost" type="button" onclick="document.getElementById('chatbot-toggle').click()">Ask the AI guide</button>
     </div>
-
-</nav>
+    <div class="hero-stats">
+      <div><strong>8</strong><span>Destinations</span></div>
+      <div><strong>4</strong><span>Categories</span></div>
+      <div><strong>AI</strong><span>Trip assistant</span></div>
+    </div>
+  </div>
+  <div class="collage" aria-hidden="true">
+    <div class="shot main"><img src="./Destinations.jpg" alt=""></div>
+    <div class="shot a"><img src="./munnar-1-.jpg" alt=""></div>
+    <div class="shot b"><img src="./KovalamD.jpg" alt=""></div>
+    <div class="badge"><i>&#127796;</i><span>God's Own Country<small>Kerala, India</small></span></div>
+  </div>
 </header>
 
-<!-- HERO -->
-<section class="hero">
-    <h1>Explore Kerala</h1>
-</section>
+<section class="explore" id="explore">
+  <div class="explore-head">
+    <h2>Pick your <em style="font-style:italic;color:var(--teal)">escape</em></h2>
+    <span class="count" id="count" aria-live="polite">Showing 8 destinations</span>
+  </div>
 
-<!-- CONTENT -->
-<section class="content">
-    <h2>Top Destinations</h2>
-
-    <div class="card-container">
-
-        <a href="./MunnarMap.html" class="card">
-            <img src="./MunnarD.jpg">
-            <div class="card-content">
-                <h3>Munnar</h3>
-            </div>
-        </a>
-
-        <a href="./KovalamMap.html" class="card">
-            <img src="./KovalamD.jpg">
-            <div class="card-content">
-                <h3>Kovalam</h3>
-            </div>
-        </a>
-
-        <a href="./KumarakomMap.html" class="card">
-            <img src="./KumarakomD.jpg">
-            <div class="card-content">
-                <h3>Kumarakom</h3>
-            </div>
-        </a>
-
-        <a href="./WayanadMap.html" class="card">
-            <img src="./wayanadD.jpg">
-            <div class="card-content">
-                <h3>Wayanad</h3>
-            </div>
-        </a>
-
-        <a href="./kochiMap.html" class="card">
-            <img src="./KochiD.jpg">
-            <div class="card-content">
-                <h3>Kochi</h3>
-            </div>
-        </a>
-
-        <a href="./varkalaMap.html" class="card">
-            <img src="./varkalaD.jpg">
-            <div class="card-content">
-                <h3>Varkala</h3>
-            </div>
-        </a>
-
-        <a href="./kollamMap.html" class="card">
-            <img src="./kollamD.jpg">
-            <div class="card-content">
-                <h3>Kollam</h3>
-            </div>
-        </a>
-
-        <a href="./AlleppyMap.html" class="card">
-            <img src="./Alleppey.jpg">
-            <div class="card-content">
-                <h3>Alleppey</h3>
-            </div>
-        </a>
-
+  <div class="toolbar">
+    <label class="search">
+      <input id="search" type="search" placeholder="Search destinations" aria-label="Search destinations">
+    </label>
+    <div class="filters" role="group" aria-label="Filter by type">
+      <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter" type="button" data-filter="backwaters" aria-pressed="false">Backwaters</button>
+      <button class="filter" type="button" data-filter="hills" aria-pressed="false">Hills</button>
+      <button class="filter" type="button" data-filter="beach" aria-pressed="false">Beaches</button>
     </div>
+  </div>
+
+  <div class="card-container showcase" id="grid">
+    <a class="card" href="./Alleppey.html" data-cat="backwaters" data-name="alleppey alappuzha">
+      <img src="./Alleppey BackWater.jpg" alt="Alleppey backwaters" loading="lazy">
+      <span class="tag">Backwaters</span>
+      <div class="card-content"><h3>Alleppey</h3><p class="tagline">Houseboats and the Venice of the East.</p><div class="meta"><span>Explore</span><span class="go">&rarr;</span></div></div>
+    </a>
+    <a class="card" href="./Munnar.html" data-cat="hills" data-name="munnar tea">
+      <img src="./MunnarD.jpg" alt="Munnar tea gardens" loading="lazy">
+      <span class="tag">Hills</span>
+      <div class="card-content"><h3>Munnar</h3><p class="tagline">Tea gardens above the clouds.</p><div class="meta"><span>Explore</span><span class="go">&rarr;</span></div></div>
+    </a>
+    <a class="card" href="./Kovalam.html" data-cat="beach" data-name="kovalam beach">
+      <img src="./KovalamD.jpg" alt="Kovalam beach" loading="lazy">
+      <span class="tag">Beach</span>
+      <div class="card-content"><h3>Kovalam</h3><p class="tagline">Crescent beaches and a lighthouse.</p><div class="meta"><span>Explore</span><span class="go">&rarr;</span></div></div>
+    </a>
+    <a class="card" href="./Wayanad.html" data-cat="hills" data-name="wayanad forest">
+      <img src="./WayanadD.jpg" alt="Wayanad" loading="lazy">
+      <span class="tag">Hills</span>
+      <div class="card-content"><h3>Wayanad</h3><p class="tagline">Forests, waterfalls and wildlife.</p><div class="meta"><span>Explore</span><span class="go">&rarr;</span></div></div>
+    </a>
+    <a class="card" href="./Kumarakom.html" data-cat="backwaters" data-name="kumarakom vembanad">
+      <img src="./KumarakomD.jpg" alt="Kumarakom" loading="lazy">
+      <span class="tag">Backwaters</span>
+      <div class="card-content"><h3>Kumarakom</h3><p class="tagline">Birds and calm Vembanad Lake.</p><div class="meta"><span>Explore</span><span class="go">&rarr;</span></div></div>
+    </a>
+    <a class="card" href="./Thekkady.html" data-cat="hills" data-name="thekkady periyar">
+      <img src="./ThekkadyD.jpg" alt="Thekkady" loading="lazy">
+      <span class="tag">Hills</span>
+      <div class="card-content"><h3>Thekkady</h3><p class="tagline">Periyar and spice plantations.</p><div class="meta"><span>Explore</span><span class="go">&rarr;</span></div></div>
+    </a>
+    <a class="card" href="./Cochin.html" data-cat="backwaters" data-name="cochin kochi fort">
+      <img src="./CochinD.jpg" alt="Cochin" loading="lazy">
+      <span class="tag">Backwaters</span>
+      <div class="card-content"><h3>Cochin</h3><p class="tagline">Fort Kochi and Chinese fishing nets.</p><div class="meta"><span>Explore</span><span class="go">&rarr;</span></div></div>
+    </a>
+    <a class="card" href="./Kozhikode.html" data-cat="beach" data-name="kozhikode calicut">
+      <img src="./KozhikodeD.jpg" alt="Kozhikode" loading="lazy">
+      <span class="tag">Beach</span>
+      <div class="card-content"><h3>Kozhikode</h3><p class="tagline">Beaches, history and biryani.</p><div class="meta"><span>Explore</span><span class="go">&rarr;</span></div></div>
+    </a>
+  </div>
+  <p class="empty" id="empty" hidden>No destination matches your search.</p>
 </section>
+
+<section class="cta" id="contact">
+  <h2>Not sure where to start?</h2>
+  <p>Tell our AI guide what you like and get a plan in seconds.</p>
+  <div class="hero-actions">
+    <button class="btn primary" type="button" onclick="document.getElementById('chatbot-toggle').click()">Chat with the guide</button>
+    <a class="btn ghost" href="./mustvisit.html">See must-visit places</a>
+  </div>
+</section>
+
+<button id="topBtn">&uarr;</button>
+
 <!-- Chatbot Container -->
 <div id="chatbot-container">
-    
+
     <!-- Chat Icon Button -->
     <div id="chatbot-toggle">
-        <img src="./Ai chatbox.jpg">
+        <img src="./Ai chatbox.jpg" alt="Open chat">
     </div>
 
     <!-- Chat Window -->
     <div id="chatbot-box" class="hidden">
 
-       <div class="chat-header">
-    <span>AI Assistant</span>
+        <div class="chat-header">
+            <span>AI Assistant</span>
 
-    <div class="chat-controls">
-        <button id="fullscreen-btn">⛶</button>
-        <button id="close-chat">✖</button>
-    </div>
-</div>
+            <div class="chat-controls">
+                <button id="fullscreen-btn">&#9974;</button>
+                <button id="close-chat">&#10006;</button>
+            </div>
+        </div>
 
         <!-- Messages -->
         <div id="chat-messages"></div>
@@ -136,73 +158,73 @@
         <!-- Input -->
         <div class="chat-input">
             <input type="text" id="user-input" placeholder="Ask something..." />
-            <button onclick="sendMessage()">➤</button>
+            <button onclick="sendMessage()">&#10148;</button>
         </div>
 
     </div>
 </div>
 
-<!-- FOOTER -->
+
 <footer>
-    <p>© 2026 Kerala Tourism</p>
+  <p>&copy; 2026 Kerala Tourism</p>
+  <p><a href="./MainPage.html">Home</a><a href="./mustvisit.html">Must Visit</a><a href="./Destinations.html">Destinations</a></p>
 </footer>
 
-<!-- JS -->
-<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 <script src="chatbot.js" defer></script>
-
 <script>
-document.addEventListener("DOMContentLoaded", () => {
+(function () {
+  var cards = [].slice.call(document.querySelectorAll("#grid .card"));
+  var grid = document.getElementById("grid");
+  var input = document.getElementById("search");
+  var count = document.getElementById("count");
+  var empty = document.getElementById("empty");
+  var buttons = [].slice.call(document.querySelectorAll(".filter"));
+  var cat = "all";
 
-    // =====================
-    // AOS INIT
-    // =====================
-    AOS.init();
+  function apply() {
+    var q = input.value.trim().toLowerCase(), n = 0;
+    cards.forEach(function (c) {
+      var ok = (cat === "all" || c.dataset.cat === cat) &&
+        (!q || (c.dataset.name + " " + c.textContent).toLowerCase().indexOf(q) > -1);
+      c.hidden = !ok;
+      if (ok) { n++; c.classList.add("visible"); }
+    });
+    grid.classList.toggle("showcase", cat === "all" && !q);
+    count.textContent = "Showing " + n + " destination" + (n === 1 ? "" : "s");
+    empty.hidden = n !== 0;
+  }
 
-    // =====================
-    // SLIDER AUTO CHANGE
-    // =====================
-    const slides = document.querySelectorAll(".slide");
-    let index = 0;
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      cat = b.dataset.filter;
+      buttons.forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+      apply();
+    });
+  });
+  input.addEventListener("input", apply);
 
-    if (slides.length > 0) {
-        setInterval(() => {
-            slides[index].classList.remove("active");
-            index = (index + 1) % slides.length;
-            slides[index].classList.add("active");
-        }, 4000);
-    }
-
-    // =====================
-    // USER LOGIN HANDLING
-    // =====================
-    const user = JSON.parse(localStorage.getItem("user"));
-    const userNameSpan = document.getElementById("userName");
-    const userIcon = document.getElementById("userIcon");
-
-    if (userNameSpan && userIcon) {
-
-        if (user) {
-            userNameSpan.textContent = user.userName;
-
-            userIcon.onclick = () => {
-                if (confirm("Logout?")) {
-                    localStorage.clear();
-                    window.location.href = "login.html";
-                }
-            };
-
-        } else {
-            userNameSpan.textContent = "";
-
-            userIcon.onclick = () => {
-                window.location.href = "login.html";
-            };
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) {
+          var i = cards.indexOf(e.target) % 4;
+          e.target.style.transitionDelay = (i * 80) + "ms";
+          e.target.classList.add("visible");
+          setTimeout(function () { e.target.style.transitionDelay = ""; }, 1000);
+          io.unobserve(e.target);
         }
-    }
+      });
+    }, { threshold: 0.12 });
+    cards.forEach(function (c) { io.observe(c); });
+  } else {
+    cards.forEach(function (c) { c.classList.add("visible"); });
+  }
 
-});
+  var nav = document.querySelector(".navbar");
+  // login handling: keep your existing code
+  var name = localStorage.getItem("userName");
+  if (name) document.getElementById("userName").textContent = name;
+})();
 </script>
-
 </body>
 </html>

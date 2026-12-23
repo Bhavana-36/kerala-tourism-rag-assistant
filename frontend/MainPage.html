@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kerala Tourism</title>
+
+    <!-- Fonts (same as the other pages) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="mainpage.css">
     <link rel="stylesheet" href="chatbot.css">
 </head>
@@ -12,13 +18,22 @@
 <section class="background">
 
     <nav class="navbar">
-        <ul>
+
+        <div class="nav-left"></div>
+
+        <ul class="nav-menu">
             <li><a href="./MainPage.html">HOME</a></li>
             <li><a href="./mustvisit.html">MUST VISIT</a></li>
             <li><a href="./Destinations.html">DESTINATIONS</a></li>
             <li><a href="./Enquiry.html">ENQUIRY</a></li>
             <li><a href="./Contact.html">CONTACT</a></li>
         </ul>
+
+        <div class="user-section">
+            <span id="userName"></span>
+            <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" id="userIcon" alt="Account">
+        </div>
+
     </nav>
 
     <div class="content">
@@ -42,8 +57,8 @@
 
     <div class="stats">
         <div>
-            <h3>50+</h3>
-            <p>Destinations</p>
+            <h3>10</h3>
+            <p>Must-Visit Places</p>
         </div>
         <div>
             <h3>AI</h3>
@@ -55,7 +70,7 @@
         </div>
     </div>
 
-    <div class="scroll-down">Scroll ↓</div>
+    <div class="scroll-down">Scroll &darr;</div>
 
 </section>
 
@@ -64,43 +79,43 @@
 
     <div class="feature-container">
         <div class="feature-card">
-            <h3>🌴 Best Places</h3>
-            <p>Explore top tourist destinations like Munnar, Alleppey, Wayanad and Varkala.</p>
+            <h3>&#127796; Best Places</h3>
+            <p>Explore top tourist destinations like Munnar, Alleppey, Wayanad and Kovalam.</p>
         </div>
 
         <div class="feature-card">
-            <h3>🤖 AI Chatbot</h3>
+            <h3>&#129302; AI Chatbot</h3>
             <p>Ask tourism-related questions and get instant smart travel suggestions.</p>
         </div>
 
         <div class="feature-card">
-            <h3>📍 Easy Navigation</h3>
+            <h3>&#128205; Easy Navigation</h3>
             <p>Simple and clean website design to find places, enquiries and contact details.</p>
         </div>
     </div>
 </section>
 
-<button id="topBtn">↑</button>
+<button id="topBtn">&uarr;</button>
 
 <!-- Chatbot Container -->
 <div id="chatbot-container">
-    
+
     <!-- Chat Icon Button -->
     <div id="chatbot-toggle">
-        <img src="./Ai chatbox.jpg">
+        <img src="./Ai chatbox.jpg" alt="Open chat">
     </div>
 
     <!-- Chat Window -->
     <div id="chatbot-box" class="hidden">
 
-       <div class="chat-header">
-    <span>AI Assistant</span>
+        <div class="chat-header">
+            <span>AI Assistant</span>
 
-    <div class="chat-controls">
-        <button id="fullscreen-btn">⛶</button>
-        <button id="close-chat">✖</button>
-    </div>
-</div>
+            <div class="chat-controls">
+                <button id="fullscreen-btn">&#9974;</button>
+                <button id="close-chat">&#10006;</button>
+            </div>
+        </div>
 
         <!-- Messages -->
         <div id="chat-messages"></div>
@@ -111,7 +126,7 @@
         <!-- Input -->
         <div class="chat-input">
             <input type="text" id="user-input" placeholder="Ask something..." />
-            <button onclick="sendMessage()">➤</button>
+            <button onclick="sendMessage()">&#10148;</button>
         </div>
 
     </div>

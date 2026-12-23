@@ -5,11 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Munnar - Kerala Tourism</title>
 
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="mustVisitPlaces.css">
     <link rel="stylesheet" href="chatbot.css">
 
-    <!-- AOS Animation -->
-    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <!-- Lets the CSS know JavaScript is available (reveal animations only hide content when it is) -->
+    <script>document.documentElement.classList.add("js");</script>
 </head>
 
 <body>
@@ -29,69 +34,87 @@
 
     <div class="user-section">
         <span id="userName"></span>
-        <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" id="userIcon">
+        <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" id="userIcon" alt="Account">
     </div>
 
 </nav>
-<!-- HERO -->
-<section class="hero">
+
+<!-- HERO SECTION (change --hero-img on other destination pages) -->
+<section class="hero" style="--hero-img: url('./munnar-1.png');">
     <div class="overlay"></div>
-    <div class="hero-text" data-aos="fade-up">
+
+    <div class="hero-text">
+        <span class="eyebrow">Kerala &middot; Western Ghats</span>
         <h1>Munnar</h1>
         <p>Heaven of Hills</p>
+
+        <div class="hero-actions">
+            <a href="./Enquiry.html" class="btn primary">Plan your trip &rarr;</a>
+            <a href="#attractions" class="btn ghost">Top attractions</a>
+        </div>
     </div>
+
+    <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- QUICK FACTS -->
+<section class="info reveal">
+
+    <div class="info-card">
+        <div class="info-icon">&#128197;</div>
+        <div>
+            <h3>Best Time</h3>
+            <p>Year-round destination</p>
+        </div>
+    </div>
+
+    <div class="info-card">
+        <div class="info-icon">&#9968;&#65039;</div>
+        <div>
+            <h3>Top Attractions</h3>
+            <p>Eravikulam Park, Mattupetty Dam, Anamudi</p>
+        </div>
+    </div>
+
+    <div class="info-card">
+        <div class="info-icon">&#128642;</div>
+        <div>
+            <h3>Nearest Station</h3>
+            <p>Ernakulam Junction</p>
+        </div>
+    </div>
+
 </section>
 
 <!-- CONTENT -->
-<section class="content" data-aos="fade-up">
+<section class="content reveal">
 
     <p>
         Nestled in the <b>Western Ghats</b>, Munnar is one of the most beautiful hill stations in Kerala.
     </p>
 
     <p>
-        Located at an altitude of <b>1,600 meters</b>, this scenic destination is known for its 
+        Located at an altitude of <b>1,600 meters</b>, this scenic destination is known for its
         <b>misty mountains, rolling hills, and peaceful atmosphere</b>.
     </p>
 
     <p>
-        Covered with vast <b>tea plantations</b> and lush greenery, Munnar offers breathtaking views 
+        Covered with vast <b>tea plantations</b> and lush greenery, Munnar offers breathtaking views
         and a refreshing escape from city life.
     </p>
 
     <p>
-        Whether it’s summer, winter, or monsoon, Munnar always provides an unforgettable travel experience.
+        Whether it&rsquo;s summer, winter, or monsoon, Munnar always provides an unforgettable travel experience.
     </p>
 
 </section>
 
-<!-- INFO CARDS -->
-<section class="info" data-aos="zoom-in">
+<section class="attractions reveal" id="attractions">
 
-    <div class="info-card">
-        <h3>Best Time</h3>
-        <p>Year-round destination</p>
-    </div>
-
-    <div class="info-card">
-        <h3>Top Attractions</h3>
-        <p>Eravikulam Park, Mattupetty Dam, Anamudi</p>
-    </div>
-
-    <div class="info-card">
-        <h3>Nearest Station</h3>
-        <p>Ernakulam Junction</p>
-    </div>
-
-</section>
-
-<!-- ATTRACTIONS -->
-<section class="attractions" data-aos="fade-up">
-
+    <span class="section-label">Explore</span>
     <h2>Top Attractions</h2>
 
     <div class="attraction-container">
-
         <div class="attraction-card">Eravikulam National Park</div>
         <div class="attraction-card">Mattupetty Dam</div>
         <div class="attraction-card">Tea Gardens</div>
@@ -101,75 +124,87 @@
         <div class="attraction-card">Attukal Waterfalls</div>
         <div class="attraction-card">Blossom Park</div>
         <div class="attraction-card">Tea Museum</div>
-
     </div>
 
 </section>
 
-<!-- WEATHER -->
-<section class="weather" data-aos="fade-up">
+<section class="weather reveal">
 
+    <span class="section-label">Plan your visit</span>
     <h2>Best Time to Visit</h2>
 
     <div class="weather-container">
 
         <div class="weather-card summer">
-            <h3>☀️ Summer</h3>
-            <p>March – May</p>
+            <h3>&#9728;&#65039; Summer</h3>
+            <p>March &ndash; May</p>
         </div>
 
         <div class="weather-card winter">
-            <h3>❄️ Winter</h3>
-            <p>December – February</p>
+            <h3>&#10052;&#65039; Winter</h3>
+            <p>December &ndash; February</p>
         </div>
 
         <div class="weather-card monsoon">
-            <h3>🌧️ Monsoon</h3>
-            <p>June – September</p>
+            <h3>&#127783;&#65039; Monsoon</h3>
+            <p>June &ndash; September</p>
         </div>
 
     </div>
 
 </section>
 
-<!-- GALLERY -->
-<section class="gallery" data-aos="fade-up">
+<!-- IMAGE SECTION -->
+<section class="gallery reveal">
+
+    <h2>Moments from Munnar</h2>
 
     <div class="img-item">
-        <img src="./munnar-1.png">
+        <img src="./munnar-1.png" alt="Munnar hills">
         <p>Munnar Hills</p>
     </div>
 
     <div class="img-item">
-        <img src="./tea-garden.jpg">
+        <img src="./tea-garden.jpg" alt="Tea plantations">
         <p>Tea Plantations</p>
     </div>
 
     <div class="img-item">
-        <img src="./anamudi.jpg">
+        <img src="./anamudi.jpg" alt="Anamudi Peak">
         <p>Anamudi Peak</p>
     </div>
 
 </section>
+
+<!-- CALL TO ACTION -->
+<section class="cta reveal">
+    <h2>Ready to escape to Munnar?</h2>
+    <p>Tell us your dates and we will help you plan the trip &mdash; or ask our AI assistant anything.</p>
+    <div class="hero-actions">
+        <a href="./Enquiry.html" class="btn primary">Send an enquiry &rarr;</a>
+        <a href="./Destinations.html" class="btn ghost">More destinations</a>
+    </div>
+</section>
+
 <!-- Chatbot Container -->
 <div id="chatbot-container">
-    
+
     <!-- Chat Icon Button -->
     <div id="chatbot-toggle">
-        <img src="./Ai chatbox.jpg">
+        <img src="./Ai chatbox.jpg" alt="Open chat">
     </div>
 
     <!-- Chat Window -->
     <div id="chatbot-box" class="hidden">
 
-       <div class="chat-header">
-    <span>AI Assistant</span>
+        <div class="chat-header">
+            <span>AI Assistant</span>
 
-    <div class="chat-controls">
-        <button id="fullscreen-btn">⛶</button>
-        <button id="close-chat">✖</button>
-    </div>
-</div>
+            <div class="chat-controls">
+                <button id="fullscreen-btn">&#9974;</button>
+                <button id="close-chat">&#10006;</button>
+            </div>
+        </div>
 
         <!-- Messages -->
         <div id="chat-messages"></div>
@@ -180,7 +215,7 @@
         <!-- Input -->
         <div class="chat-input">
             <input type="text" id="user-input" placeholder="Ask something..." />
-            <button onclick="sendMessage()">➤</button>
+            <button onclick="sendMessage()">&#10148;</button>
         </div>
 
     </div>
@@ -188,63 +223,64 @@
 
 <!-- FOOTER -->
 <footer>
-    <p>© 2026 Kerala Tourism</p>
+    <p>
+        <a href="./MainPage.html">Home</a>
+        <a href="./mustvisit.html">Must Visit</a>
+        <a href="./Enquiry.html">Enquiry</a>
+        <a href="./Contact.html">Contact</a>
+    </p>
+    <p style="margin-top: 10px;">&copy; 2026 Kerala Tourism</p>
 </footer>
+
 <!-- JS -->
-<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 <script src="chatbot.js" defer></script>
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
 
-    // =====================
-    // AOS INIT
-    // =====================
-    AOS.init();
+    // Navbar turns solid after scrolling
+    const navbar = document.querySelector(".navbar");
+    const onScroll = () => navbar.classList.toggle("scrolled", window.scrollY > 50);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
 
-    // =====================
-    // SLIDER AUTO CHANGE
-    // =====================
-    const slides = document.querySelectorAll(".slide");
-    let index = 0;
-
-    if (slides.length > 0) {
-        setInterval(() => {
-            slides[index].classList.remove("active");
-            index = (index + 1) % slides.length;
-            slides[index].classList.add("active");
-        }, 4000);
+    // Reveal sections as they scroll into view (replaces the AOS library)
+    const items = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        items.forEach((el) => observer.observe(el));
+    } else {
+        items.forEach((el) => el.classList.add("visible"));
     }
 
-    // =====================
-    // USER LOGIN HANDLING
-    // =====================
+    // User login handling
     const user = JSON.parse(localStorage.getItem("user"));
     const userNameSpan = document.getElementById("userName");
     const userIcon = document.getElementById("userIcon");
 
     if (userNameSpan && userIcon) {
-
         if (user) {
             userNameSpan.textContent = user.userName;
-
             userIcon.onclick = () => {
                 if (confirm("Logout?")) {
                     localStorage.clear();
                     window.location.href = "login.html";
                 }
             };
-
         } else {
             userNameSpan.textContent = "";
-
-            userIcon.onclick = () => {
-                window.location.href = "login.html";
-            };
+            userIcon.onclick = () => { window.location.href = "login.html"; };
         }
     }
-
 });
 </script>
+
 </body>
 </html>

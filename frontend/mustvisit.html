@@ -5,11 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Must Visit Places</title>
 
+    <!-- Fonts (same as the destination pages) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="mustvisit.css">
     <link rel="stylesheet" href="chatbot.css">
-
-    <!-- AOS Animation -->
-    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
 </head>
 
 <body>
@@ -29,15 +31,16 @@
 
     <div class="user-section">
         <span id="userName"></span>
-        <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" id="userIcon">
+        <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" id="userIcon" alt="Account">
     </div>
 
 </nav>
 
 <!-- HERO -->
 <section class="hero">
+    <div class="content">
 
-    <div class="content" data-aos="zoom-in">
+        <span class="eyebrow">10 must-visit destinations</span>
 
         <h1>Top Places to Visit in Kerala</h1>
 
@@ -48,41 +51,40 @@
 
         <div class="places">
 
-            <a href="./Alleppey.html" class="btn">Alleppey</a>
-            <a href="./Wayanad.html" class="btn">Wayanad</a>
-            <a href="./Cochin.html" class="btn">Cochin</a>
-            <a href="./Munnar.html" class="btn">Munnar</a>
-            <a href="./Kumarakom.html" class="btn">Kumarakom</a>
-            <a href="./Kovalam.html" class="btn">Kovalam</a>
-            <a href="./Thekkady.html" class="btn">Thekkady</a>
-            <a href="./Kollam.html" class="btn">Kollam</a>
-            <a href="./Vagmon.html" class="btn">Vagamon</a>
-            <a href="./Kozhikode.html" class="btn">Kozhikode</a>
+            <a href="./Alleppey.html" class="place"><span class="icon">&#128758;</span>Alleppey</a>
+            <a href="./Wayanad.html" class="place"><span class="icon">&#127748;</span>Wayanad</a>
+            <a href="./Cochin.html" class="place"><span class="icon">&#9875;</span>Cochin</a>
+            <a href="./Munnar.html" class="place"><span class="icon">&#127811;</span>Munnar</a>
+            <a href="./Kumarakom.html" class="place"><span class="icon">&#128038;</span>Kumarakom</a>
+            <a href="./Kovalam.html" class="place"><span class="icon">&#127958;&#65039;</span>Kovalam</a>
+            <a href="./Thekkady.html" class="place"><span class="icon">&#128024;</span>Thekkady</a>
+            <a href="./Kollam.html" class="place"><span class="icon">&#128676;</span>Kollam</a>
+            <a href="./Vagamon.html" class="place"><span class="icon">&#127794;</span>Vagamon</a>
+            <a href="./Kozhikode.html" class="place"><span class="icon">&#127798;&#65039;</span>Kozhikode</a>
 
         </div>
     </div>
-
 </section>
 
 <!-- Chatbot Container -->
 <div id="chatbot-container">
-    
+
     <!-- Chat Icon Button -->
     <div id="chatbot-toggle">
-        <img src="./Ai chatbox.jpg">
+        <img src="./Ai chatbox.jpg" alt="Open chat">
     </div>
 
     <!-- Chat Window -->
     <div id="chatbot-box" class="hidden">
 
-       <div class="chat-header">
-    <span>AI Assistant</span>
+        <div class="chat-header">
+            <span>AI Assistant</span>
 
-    <div class="chat-controls">
-        <button id="fullscreen-btn">⛶</button>
-        <button id="close-chat">✖</button>
-    </div>
-</div>
+            <div class="chat-controls">
+                <button id="fullscreen-btn">&#9974;</button>
+                <button id="close-chat">&#10006;</button>
+            </div>
+        </div>
 
         <!-- Messages -->
         <div id="chat-messages"></div>
@@ -93,66 +95,37 @@
         <!-- Input -->
         <div class="chat-input">
             <input type="text" id="user-input" placeholder="Ask something..." />
-            <button onclick="sendMessage()">➤</button>
+            <button onclick="sendMessage()">&#10148;</button>
         </div>
 
     </div>
 </div>
 
 <!-- JS -->
-<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 <script src="chatbot.js" defer></script>
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
 
-    // =====================
-    // AOS INIT
-    // =====================
-    AOS.init();
-
-    // =====================
-    // SLIDER AUTO CHANGE
-    // =====================
-    const slides = document.querySelectorAll(".slide");
-    let index = 0;
-
-    if (slides.length > 0) {
-        setInterval(() => {
-            slides[index].classList.remove("active");
-            index = (index + 1) % slides.length;
-            slides[index].classList.add("active");
-        }, 4000);
-    }
-
-    // =====================
-    // USER LOGIN HANDLING
-    // =====================
+    // User login handling
     const user = JSON.parse(localStorage.getItem("user"));
     const userNameSpan = document.getElementById("userName");
     const userIcon = document.getElementById("userIcon");
 
     if (userNameSpan && userIcon) {
-
         if (user) {
             userNameSpan.textContent = user.userName;
-
             userIcon.onclick = () => {
                 if (confirm("Logout?")) {
                     localStorage.clear();
                     window.location.href = "login.html";
                 }
             };
-
         } else {
             userNameSpan.textContent = "";
-
-            userIcon.onclick = () => {
-                window.location.href = "login.html";
-            };
+            userIcon.onclick = () => { window.location.href = "login.html"; };
         }
     }
-
 });
 </script>
 

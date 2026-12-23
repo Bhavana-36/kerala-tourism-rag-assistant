@@ -1,74 +1,110 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Enquiry</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enquiry | Plan your Kerala trip</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="Enquiry.css">
-    <link rel="stylesheet" href="chatbot.css">    
+    <link rel="stylesheet" href="chatbot.css">
 </head>
 
 <body>
+    <nav class="navbar">
 
-    <!-- NAVBAR -->
-    <div class="navbar">
-        <ul>
+        <div class="nav-left"></div>
+
+        <ul class="nav-menu">
             <li><a href="./MainPage.html">HOME</a></li>
-            <li><a href="./mustvisit.html">MUST VISIT PLACES</a></li>
+            <li><a href="./mustvisit.html">MUST VISIT</a></li>
             <li><a href="./Destinations.html">DESTINATIONS</a></li>
-            <li><a href="./Enquiry.html">ENQUIRY</a></li>
+            <li><a href="./Enquiry.html" aria-current="page">ENQUIRY</a></li>
             <li><a href="./Contact.html">CONTACT</a></li>
         </ul>
-    </div>
+
+        <div class="user-section">
+            <span id="userName"></span>
+            <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" id="userIcon" alt="Account">
+        </div>
+
+    </nav>
 
     <!-- FORM -->
-    <div class="container">
+    <main class="container">
+
+        <section class="intro">
+            <span class="eyebrow">Plan your trip</span>
+            <h1>Tell us where, and we'll plan the <em>rest</em>.</h1>
+            <p>Share your dates and group size. Our team will get back to you with a plan for your Kerala holiday.</p>
+            <ol class="steps">
+                <li>Fill in your trip details</li>
+                <li>We review and prepare options</li>
+                <li>You hear back from us</li>
+            </ol>
+        </section>
+
         <div class="form-box">
-            <h2>ENQUIRY</h2>
+            <h2>Enquiry</h2>
+            <p class="sub">All fields marked * are required.</p>
 
-            <form onsubmit="return fun()" action="ThankYou.html">
-                <div class="form-grid">
+            <form onsubmit="return fun()" action="ThankYou.html" novalidate>
 
-                    <input type="text" id="a" placeholder="Name">
-                    <input type="email" id="b" placeholder="Email">
+                <fieldset>
+                    <legend>About you</legend>
+                    <div class="form-grid">
+                        <label class="field"><span>Name *</span><input type="text" id="a" placeholder="Your full name" autocomplete="name"></label>
+                        <label class="field"><span>Email *</span><input type="email" id="b" placeholder="you@example.com" autocomplete="email"></label>
+                        <label class="field"><span>Country / City *</span><input type="text" id="c" placeholder="Where are you from?"></label>
+                        <label class="field"><span>Contact Number *</span><input type="tel" id="d" placeholder="+91 98765 43210" autocomplete="tel"></label>
+                    </div>
+                </fieldset>
 
-                    <input type="text" id="c" placeholder="Country / City">
-                    <input type="text" id="p" placeholder="Destination Place">
-                    <input type="text" id="d" placeholder="Contact Number">
+                <fieldset>
+                    <legend>Your trip</legend>
+                    <div class="form-grid">
+                        <label class="field full"><span>Destination Place *</span>
+                            <input type="text" id="p" placeholder="e.g. Munnar" list="places">
+                            <datalist id="places">
+                                <option value="Alleppey"><option value="Wayanad"><option value="Cochin"><option value="Kumarakom"><option value="Munnar">
+                                <option value="Kovalam"><option value="Thekkady"><option value="Kollam"><option value="Vagamon"><option value="Kozhikode">
+                            </datalist>
+                        </label>
+                        <label class="field"><span>Arrival *</span><input type="date" id="ad"></label>
+                        <label class="field"><span>Departure *</span><input type="date" id="dd"></label>
+                        <label class="field"><span>Adults *</span><input type="number" id="ee" placeholder="Adults" min="1"></label>
+                        <label class="field"><span>Children *</span><input type="number" id="f" placeholder="Children" min="0"></label>
+                        <label class="field full"><span>Rooms *</span><input type="number" id="g" placeholder="Rooms" min="1" class="full"></label>
+                        <label class="field full"><span>Additional Info</span><input type="text" id="h" placeholder="Anything else we should know?" class="full"></label>
+                    </div>
+                </fieldset>
 
-                    <input type="date" id="ad">
-                    <input type="date" id="dd">
-
-                    <input type="number" id="ee" placeholder="Adults">
-                    <input type="number" id="f" placeholder="Children">
-
-                    <input type="number" id="g" placeholder="Rooms" class="full">
-
-                    <input type="text" id="h" placeholder="Additional Info" class="full">
-
-                </div>
-
-                <button class="btn">Submit</button>
+                <p class="msg" id="msg" role="alert" hidden></p>
+                <button class="btn" id="submitBtn">Submit Enquiry</button>
             </form>
         </div>
-    </div>
+    </main>
+
 <!-- Chatbot Container -->
 <div id="chatbot-container">
-    
+
     <!-- Chat Icon Button -->
     <div id="chatbot-toggle">
-        <img src="./Ai chatbox.jpg">
+        <img src="./Ai chatbox.jpg" alt="Open chat">
     </div>
 
     <!-- Chat Window -->
     <div id="chatbot-box" class="hidden">
 
-       <div class="chat-header">
-    <span>AI Assistant</span>
+        <div class="chat-header">
+            <span>AI Assistant</span>
 
-    <div class="chat-controls">
-        <button id="fullscreen-btn">⛶</button>
-        <button id="close-chat">✖</button>
-    </div>
-</div>
+            <div class="chat-controls">
+                <button id="fullscreen-btn">&#9974;</button>
+                <button id="close-chat">&#10006;</button>
+            </div>
+        </div>
 
         <!-- Messages -->
         <div id="chat-messages"></div>
@@ -79,64 +115,106 @@
         <!-- Input -->
         <div class="chat-input">
             <input type="text" id="user-input" placeholder="Ask something..." />
-            <button onclick="sendMessage()">➤</button>
+            <button onclick="sendMessage()">&#10148;</button>
         </div>
 
     </div>
 </div>
+
 <!-- FOOTER -->
 <footer>
-    <p>© 2026 Kerala Tourism</p>
+    <p>&copy; 2026 Kerala Tourism</p>
 </footer>
 
 <script src="chatbot.js" defer></script>
- <script>
+<script>
+// dates: no past arrival, departure not before arrival
+(function () {
+    var ad = document.getElementById("ad"), dd = document.getElementById("dd");
+    var t = new Date(); t.setMinutes(t.getMinutes() - t.getTimezoneOffset());
+    var today = t.toISOString().slice(0, 10);
+    ad.min = today; dd.min = today;
+    ad.addEventListener("change", function () {
+        dd.min = ad.value || today;
+        if (dd.value && dd.value < dd.min) dd.value = "";
+    });
+})();
+
+function showMsg(text) {
+    var m = document.getElementById("msg");
+    m.textContent = text;
+    m.hidden = !text;
+}
+
 function fun() {
 
-    let fields = ["a","b","c","d","p","ee","f","g"];
+    // "h" (Additional Info) is optional, everything else is required
+    var fields = ["a", "b", "c", "d", "p", "ad", "dd", "ee", "f", "g"];
+    showMsg("");
 
-    // ✅ Validation
-    for(let i=0;i<fields.length;i++){
-        let input = document.getElementById(fields[i]);
-        if(input.value === ""){
-            input.style.border = "1px solid red";
-            input.focus();
+    for (var i = 0; i < fields.length; i++) {
+        var input = document.getElementById(fields[i]);
+        input.classList.remove("invalid");
+    }
+    for (var j = 0; j < fields.length; j++) {
+        var el = document.getElementById(fields[j]);
+        if (el.value.trim() === "") {
+            el.classList.add("invalid");
+            el.focus();
+            showMsg("Please fill in the highlighted field.");
             return false;
-        } else {
-            input.style.border = "1px solid #00c6ff";
         }
     }
 
-    // ✅ Collect Data (MATCHING MODEL)
-    const data = {
-        name: document.getElementById("a").value,
-        email: document.getElementById("b").value,
-        country: document.getElementById("c").value,
-        contact: document.getElementById("d").value,
+    var email = document.getElementById("b");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+        email.classList.add("invalid"); email.focus();
+        showMsg("Please enter a valid email address.");
+        return false;
+    }
+    if (document.getElementById("dd").value < document.getElementById("ad").value) {
+        document.getElementById("dd").classList.add("invalid");
+        showMsg("Departure date can't be before the arrival date.");
+        return false;
+    }
+
+    // Collect data (matching the backend model)
+    var data = {
+        name: document.getElementById("a").value.trim(),
+        email: email.value.trim(),
+        country: document.getElementById("c").value.trim(),
+        contact: document.getElementById("d").value.trim(),
         arrivalDate: document.getElementById("ad").value,
         departureDate: document.getElementById("dd").value,
-        place: document.getElementById("p").value,   // 👈 NEW
-        adults: parseInt(document.getElementById("ee").value),
-        children: parseInt(document.getElementById("f").value),
-        rooms: parseInt(document.getElementById("g").value),
-        info: document.getElementById("h").value
+        place: document.getElementById("p").value.trim(),
+        adults: parseInt(document.getElementById("ee").value, 10),
+        children: parseInt(document.getElementById("f").value, 10),
+        rooms: parseInt(document.getElementById("g").value, 10),
+        info: document.getElementById("h").value.trim()
     };
 
-    // ✅ API Call
+    var btn = document.getElementById("submitBtn");
+    btn.disabled = true;
+    btn.textContent = "Sending...";
+
+    // API call
     fetch("http://localhost:8080/enquiry", {
         method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data)
     })
-    .then(response => response.text())
-    .then(result => {
+    .then(function (response) {
+        if (!response.ok) throw new Error("Server returned " + response.status);
+        return response.text();
+    })
+    .then(function () {
         window.location.href = "ThankYou.html";
     })
-    .catch(error => {
-        alert("Error saving enquiry ❌");
+    .catch(function (error) {
         console.error(error);
+        showMsg("Could not save your enquiry. Please try again.");
+        btn.disabled = false;
+        btn.textContent = "Submit Enquiry";
     });
 
     return false;

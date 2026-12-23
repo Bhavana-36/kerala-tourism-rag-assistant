@@ -1,84 +1,111 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Contact Us</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Kerala Tourism</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="contact.css">
     <link rel="stylesheet" href="chatbot.css">
 </head>
 
 <body>
+    <nav class="navbar">
 
-    <!-- NAVBAR -->
-    <div class="navbar">
-        <ul>
+        <div class="nav-left"></div>
+
+        <ul class="nav-menu">
             <li><a href="./MainPage.html">HOME</a></li>
-            <li><a href="./MustVisitPlaces.html">MUST VISIT PLACES</a></li>
+            <li><a href="./mustvisit.html">MUST VISIT</a></li>
             <li><a href="./Destinations.html">DESTINATIONS</a></li>
             <li><a href="./Enquiry.html">ENQUIRY</a></li>
-            <li><a href="./Contact.html">CONTACT</a></li>
+            <li><a href="./Contact.html" aria-current="page">CONTACT</a></li>
         </ul>
-    </div>
+
+        <div class="user-section">
+            <span id="userName"></span>
+            <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" id="userIcon" alt="Account">
+        </div>
+
+    </nav>
 
     <!-- MAIN CONTENT -->
-    <div class="container">
+    <main class="container">
 
-        <h1>CONTACT US</h1>
-        <h2>DELHI - COCHIN</h2>
+        <span class="eyebrow">Get in touch</span>
+        <h1>Contact <em>us</em></h1>
+        <p class="lead">Questions about a trip, a booking or a destination? Call or write to us, we're happy to help.</p>
+
+        <div class="offices" aria-label="Our offices"><span>Delhi</span><span>Cochin</span></div>
 
         <div class="contact-box">
 
             <div class="card">
+                <div class="ico" aria-hidden="true">&#127757;</div>
                 <h3>Inbound Tour</h3>
-                <p>(Foreign nationals including NRI)</p>
-                <p>+91-9350098600</p>
-                <p>+91-8606140009</p>
+                <p class="note">(Foreign nationals including NRI)</p>
+                <a class="link" href="tel:+919350098600">+91-9350098600</a>
+                <a class="link" href="tel:+918606140009">+91-8606140009</a>
             </div>
 
             <div class="card">
+                <div class="ico" aria-hidden="true">&#128652;</div>
                 <h3>Domestic Tour</h3>
-                <p>(Indian nationals)</p>
-                <p>+91-9350098600</p>
-                <p>+91-8606140009</p>
+                <p class="note">(Indian nationals)</p>
+                <a class="link" href="tel:+919350098600">+91-9350098600</a>
+                <a class="link" href="tel:+918606140009">+91-8606140009</a>
             </div>
 
-            <div class="card">
+            <div class="card support">
+                <div class="ico" aria-hidden="true">&#128222;</div>
                 <h3>24 x 7 Support</h3>
-                <p>+91-9350098600</p>
+                <p class="note">We pick up, any time of day.</p>
+                <a class="link" href="tel:+919350098600">+91-9350098600</a>
             </div>
 
             <div class="card">
+                <div class="ico" aria-hidden="true">&#9993;&#65039;</div>
                 <h3>Email</h3>
-                <p>info@ekeralatourism.net</p>
+                <p class="note">We usually reply within working hours.</p>
+                <a class="link" href="mailto:info@ekeralatourism.net">info@ekeralatourism.net</a>
             </div>
 
             <div class="card full">
-                <h3>Operational Hours</h3>
-                <p>Mon - Fri: 9:30 AM – 6:30 PM</p>
-                <p>Saturday: 9:30 AM – 2:00 PM</p>
+                <div class="hours-top">
+                    <h3>Operational Hours</h3>
+                    <span class="status" id="status">Checking...</span>
+                </div>
+                <div class="hours">
+                    <div data-days="1,2,3,4,5"><b>Mon - Fri</b><span>9:30 AM &ndash; 6:30 PM</span></div>
+                    <div data-days="6"><b>Saturday</b><span>9:30 AM &ndash; 2:00 PM</span></div>
+                </div>
             </div>
 
         </div>
 
-    </div>
+    </main>
+
 <!-- Chatbot Container -->
 <div id="chatbot-container">
-    
+
     <!-- Chat Icon Button -->
     <div id="chatbot-toggle">
-        <img src="./Ai chatbox.jpg">
+        <img src="./Ai chatbox.jpg" alt="Open chat">
     </div>
 
     <!-- Chat Window -->
     <div id="chatbot-box" class="hidden">
 
-       <div class="chat-header">
-    <span>AI Assistant</span>
+        <div class="chat-header">
+            <span>AI Assistant</span>
 
-    <div class="chat-controls">
-        <button id="fullscreen-btn">⛶</button>
-        <button id="close-chat">✖</button>
-    </div>
-</div>
+            <div class="chat-controls">
+                <button id="fullscreen-btn">&#9974;</button>
+                <button id="close-chat">&#10006;</button>
+            </div>
+        </div>
 
         <!-- Messages -->
         <div id="chat-messages"></div>
@@ -89,16 +116,38 @@
         <!-- Input -->
         <div class="chat-input">
             <input type="text" id="user-input" placeholder="Ask something..." />
-            <button onclick="sendMessage()">➤</button>
+            <button onclick="sendMessage()">&#10148;</button>
         </div>
 
     </div>
 </div>
+
 <!-- FOOTER -->
 <footer>
-    <p>© 2026 Kerala Tourism</p>
+    <p>&copy; 2026 Kerala Tourism</p>
 </footer>
 
 <script src="chatbot.js" defer></script>
+<script>
+// "Open now" badge, calculated in Indian Standard Time
+(function () {
+    var parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Kolkata", weekday: "short", hour: "numeric", minute: "numeric", hour12: false
+    }).formatToParts(new Date());
+    var get = function (t) { return parts.find(function (p) { return p.type === t; }).value; };
+    var day = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[get("weekday")];
+    var mins = (parseInt(get("hour"), 10) % 24) * 60 + parseInt(get("minute"), 10);
+
+    var open = (day >= 1 && day <= 5 && mins >= 570 && mins < 1110) || (day === 6 && mins >= 570 && mins < 840);
+
+    var s = document.getElementById("status");
+    s.textContent = open ? "Open now" : "Closed now · 24x7 support is always on";
+    s.className = "status " + (open ? "open" : "closed");
+
+    document.querySelectorAll(".hours div").forEach(function (d) {
+        if (d.dataset.days.split(",").indexOf(String(day)) > -1) d.classList.add("today");
+    });
+})();
+</script>
 </body>
 </html>
