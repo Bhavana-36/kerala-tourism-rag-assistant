@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vagamon - Kerala Tourism</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="mustVisitPlaces.css">
+    <link rel="stylesheet" href="chatbot.css">
+
+    <!-- Lets the CSS know JavaScript is available (reveal animations only hide content when it is) -->
+    <script>document.documentElement.classList.add("js");</script>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+    <div class="nav-left"></div>
+
+    <ul class="nav-menu">
+        <li><a href="./MainPage.html">HOME</a></li>
+        <li><a href="./mustvisit.html">MUST VISIT</a></li>
+        <li><a href="./Destinations.html">DESTINATIONS</a></li>
+        <li><a href="./Enquiry.html">ENQUIRY</a></li>
+        <li><a href="./Contact.html">CONTACT</a></li>
+    </ul>
+
+    <div class="user-section">
+        <span id="userName"></span>
+        <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" id="userIcon" alt="Account">
+    </div>
+
+</nav>
+
+<!-- HERO SECTION (change --hero-img on other destination pages) -->
+<section class="hero" style="--hero-img: url('./Vagamon.jpg');">
+    <div class="overlay"></div>
+
+    <div class="hero-text">
+        <span class="eyebrow">Kerala &middot; Hill Station</span>
+        <h1>Vagamon</h1>
+        <p>Hidden Hill Paradise</p>
+
+        <div class="hero-actions">
+            <a href="./Enquiry.html" class="btn primary">Plan your trip &rarr;</a>
+            <a href="#attractions" class="btn ghost">Top attractions</a>
+        </div>
+    </div>
+
+    <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- QUICK FACTS -->
+<section class="info reveal">
+
+    <div class="info-card">
+        <div class="info-icon">&#128197;</div>
+        <div>
+            <h3>Best Time</h3>
+            <p>Year-round destination</p>
+        </div>
+    </div>
+
+    <div class="info-card">
+        <div class="info-icon">&#127794;</div>
+        <div>
+            <h3>Top Attractions</h3>
+            <p>Waterfalls, Pine Forests, Hills</p>
+        </div>
+    </div>
+
+    <div class="info-card">
+        <div class="info-icon">&#128642;</div>
+        <div>
+            <h3>Nearest Station</h3>
+            <p>Kottayam</p>
+        </div>
+    </div>
+
+</section>
+
+<!-- CONTENT -->
+<section class="content reveal">
+
+    <p>
+        If you are looking for an offbeat yet captivating destination, <b>Vagamon</b> is the perfect choice.
+        Located in the Idukki district, this scenic hill station is known for its lush greenery,
+        cool climate, and peaceful atmosphere.
+    </p>
+
+    <p>
+        Surrounded by rolling hills, pine forests, and misty valleys, Vagamon offers a refreshing
+        escape from busy city life. It is one of the least explored yet most beautiful destinations in Kerala.
+    </p>
+
+    <p>
+        Apart from leisure travel, Vagamon is also famous for adventure activities like
+        <b>paragliding, trekking, rock climbing, and mountaineering</b>.
+    </p>
+
+    <p>
+        Whether you&rsquo;re seeking relaxation or thrill, Vagamon promises a unique and unforgettable experience.
+    </p>
+
+</section>
+
+<section class="attractions reveal" id="attractions">
+
+    <span class="section-label">Explore</span>
+    <h2>Top Attractions</h2>
+
+    <div class="attraction-container">
+        <div class="attraction-card">Murinjupuzha Waterfalls</div>
+        <div class="attraction-card">Ulipooni Wildlife Sanctuary</div>
+        <div class="attraction-card">Elaveezha Poonchira</div>
+        <div class="attraction-card">Idukki Arch Dam</div>
+        <div class="attraction-card">Pine Hills</div>
+        <div class="attraction-card">Parunthumpara Point</div>
+        <div class="attraction-card">Kurisumala</div>
+        <div class="attraction-card">Peermade</div>
+    </div>
+
+</section>
+
+<section class="weather reveal">
+
+    <span class="section-label">Plan your visit</span>
+    <h2>Best Time to Visit</h2>
+
+    <div class="weather-container">
+
+        <div class="weather-card summer">
+            <h3>&#9728;&#65039; Summer</h3>
+            <p>March &ndash; June</p>
+        </div>
+
+        <div class="weather-card winter">
+            <h3>&#10052;&#65039; Winter</h3>
+            <p>October &ndash; March</p>
+        </div>
+
+        <div class="weather-card monsoon">
+            <h3>&#127783;&#65039; Monsoon</h3>
+            <p>July &ndash; September</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- IMAGE SECTION -->
+<section class="gallery reveal">
+
+    <h2>Moments from Vagamon</h2>
+
+    <div class="img-item">
+        <img src="./Vagamon.jpg" alt="Vagamon hills">
+        <p>Vagamon Hills</p>
+    </div>
+
+    <div class="img-item">
+        <img src="./vagamon2.jpg" alt="Pine forest">
+        <p>Pine Forest</p>
+    </div>
+
+    <div class="img-item">
+        <img src="./vagamon3.jpg" alt="Adventure activities">
+        <p>Adventure Activities</p>
+    </div>
+
+</section>
+
+<!-- CALL TO ACTION -->
+<section class="cta reveal">
+    <h2>Ready to discover Vagamon?</h2>
+    <p>Tell us your dates and we will help you plan the trip &mdash; or ask our AI assistant anything.</p>
+    <div class="hero-actions">
+        <a href="./Enquiry.html" class="btn primary">Send an enquiry &rarr;</a>
+        <a href="./Destinations.html" class="btn ghost">More destinations</a>
+    </div>
+</section>
+
+<!-- Chatbot Container -->
+<div id="chatbot-container">
+
+    <!-- Chat Icon Button -->
+    <div id="chatbot-toggle">
+        <img src="./Ai chatbox.jpg" alt="Open chat">
+    </div>
+
+    <!-- Chat Window -->
+    <div id="chatbot-box" class="hidden">
+
+        <div class="chat-header">
+            <span>AI Assistant</span>
+
+            <div class="chat-controls">
+                <button id="fullscreen-btn">&#9974;</button>
+                <button id="close-chat">&#10006;</button>
+            </div>
+        </div>
+
+        <!-- Messages -->
+        <div id="chat-messages"></div>
+
+        <!-- Suggestions -->
+        <div id="suggestions"></div>
+
+        <!-- Input -->
+        <div class="chat-input">
+            <input type="text" id="user-input" placeholder="Ask something..." />
+            <button onclick="sendMessage()">&#10148;</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>
+        <a href="./MainPage.html">Home</a>
+        <a href="./mustvisit.html">Must Visit</a>
+        <a href="./Enquiry.html">Enquiry</a>
+        <a href="./Contact.html">Contact</a>
+    </p>
+    <p style="margin-top: 10px;">&copy; 2026 Kerala Tourism</p>
+</footer>
+
+<!-- JS -->
+<script src="chatbot.js" defer></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    // Navbar turns solid after scrolling
+    const navbar = document.querySelector(".navbar");
+    const onScroll = () => navbar.classList.toggle("scrolled", window.scrollY > 50);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    // Reveal sections as they scroll into view (replaces the AOS library)
+    const items = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        items.forEach((el) => observer.observe(el));
+    } else {
+        items.forEach((el) => el.classList.add("visible"));
+    }
+
+    // User login handling
+    const user = JSON.parse(localStorage.getItem("user"));
+    const userNameSpan = document.getElementById("userName");
+    const userIcon = document.getElementById("userIcon");
+
+    if (userNameSpan && userIcon) {
+        if (user) {
+            userNameSpan.textContent = user.userName;
+            userIcon.onclick = () => {
+                if (confirm("Logout?")) {
+                    localStorage.clear();
+                    window.location.href = "login.html";
+                }
+            };
+        } else {
+            userNameSpan.textContent = "";
+            userIcon.onclick = () => { window.location.href = "login.html"; };
+        }
+    }
+});
+</script>
+
+</body>
+</html>
